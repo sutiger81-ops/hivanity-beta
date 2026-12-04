@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TROUVAY 홈 테스트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE 차분한 모노톤 뷰티 앱 / IDEA 화장대 위 카드 / PICTURE 왼쪽 큰 촬영 카드 / COLOUR #EBEBEB·흰 카드·세이지·#E8561E / LAYOUT 2열 카드 그리드 */
+:root{color-scheme:light;--bg:#EBEBEB;--ink:#68615D;--card:#fff;--muted:#7A736F;--accent:#E8561E}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg)}
+body{color:var(--ink);font-family:'Noto Sans KR',system-ui,-apple-system,sans-serif;overflow-x:clip}
+button,a{font-family:inherit;color:inherit;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.app{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;gap:18px;
+ padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 22px)}
+.tap{transition:transform .12s ease}
+.tap:active{transform:scale(.97)}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:flex-end;padding:0 0 0 4px}
+.top .beta{font-size:12px;font-weight:500;letter-spacing:0;margin-left:5px}
+.top h1{margin:0;font-size:34px;font-weight:500;letter-spacing:-.6px;line-height:1}
+.round{width:52px;height:52px;border-radius:26px;border:0;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+</style>
+<header class="top">
+ <h1>HiVanity<span class="beta">Beta</span></h1>
+ <button class="round tap" data-n="검색" aria-label="제품·성분 검색">
+  <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+ </button>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(190px,1fr)) minmax(184px,1fr);gap:8px;flex-grow:1}
+.card{border-radius:22px;position:relative;overflow:hidden;border:0;text-align:left;cursor:pointer;padding:0;font:inherit}
+.white{background:var(--card);padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.row{display:flex;justify-content:space-between;align-items:center}
+.lbl{font-size:12px;font-weight:500;color:#7A736F}
+.big{margin-left:-1px;font-size:27px;font-weight:400;line-height:1.15;letter-spacing:-.8px}
+.sub{font-size:12px;color:var(--muted);margin-top:6px}
+.shot{grid-row:span 2;background:linear-gradient(160deg,#D9D6D2 0%,#B9B5B0 55%,#8F8A85 100%)}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.shot .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 42%,rgba(0,0,0,.62) 100%)}
+.plus{position:absolute;top:16px;right:14px;width:40px;height:40px;border-radius:20px;background:rgba(255,255,255,.88);display:flex;align-items:center;justify-content:center}
+.shot .txt{position:absolute;left:16px;right:16px;bottom:16px;color:#fff}
+.shot .h{display:block;margin-left:-2px;font-size:34px;font-weight:400;line-height:1.15;letter-spacing:-1px}
+.shot .s{font-size:12px;margin-top:6px;opacity:.92}
+.wx{background:linear-gradient(225deg,#A9C39E 0%,#7F9F7A 45%,#5E7D5C 100%);color:#fff;padding:16px 16px 14px;display:flex;flex-direction:column;justify-content:space-between;cursor:default}
+.wx .k{font-size:12px;opacity:.92}
+.wx .loc{display:flex;align-items:center;gap:3px;margin-top:3px;margin-left:-1px;font-size:12px;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wx .v{display:flex;align-items:center;gap:10px;margin-top:2px}
+.wx .n{font-size:32px;font-weight:300;line-height:1;letter-spacing:-1px}
+.wx .n small{font-size:17px;font-weight:400;margin-left:3px;letter-spacing:0}
+.wx hr{border:0;height:1px;background:rgba(255,255,255,.35);margin:0}
+.amp{background:linear-gradient(170deg,#ECECEE 0%,#D7D8DC 100%)}
+.amp .fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 45%,rgba(255,255,255,.88) 100%)}
+.amp .arr{background:rgba(255,255,255,.85);border-radius:16px;padding:6px;width:32px;height:32px;top:12px;right:10px}
+.amp .arr{position:absolute;top:16px;right:14px}
+.amp .txt{position:absolute;left:16px;right:16px;bottom:16px}
+.amp .sub{color:var(--ink);font-weight:500;margin-top:6px}
+</style>
+<main class="grid">
+
+ <button class="card shot tap" data-n="성분확인">
+  <img id="imgL" src="img/p2.jpg" alt="" class="ph">
+  <span class="shade"></span>
+  <span class="plus" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+  <span class="txt"><span class="h">성분확인</span><span class="s" style="display:block">제품을 촬영해 보세요</span></span>
+ </button>
+
+ <section class="card wx" aria-label="오늘의 피부 날씨">
+  <div><span style="display:block;font-size:14px;font-weight:500;line-height:1.3">오늘의 피부 날씨</span><span class="loc"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>서울 영등포구</span></div>
+  <div style="display:flex;flex-direction:column;gap:6px">
+   <div><div class="k">온도</div><div class="v">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6.5l2.5-2M9.5 19.5L12 17.5l2.5 2"/><circle cx="12" cy="12" r="1.6"/></svg>
+    <span class="n">22<small>°C</small></span></div></div>
+   <hr>
+   <div><div class="k">습도</div><div class="v">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M12 4c-2 2.6-3.2 4.4-3.2 6a3.2 3.2 0 0 0 6.4 0c0-1.6-1.2-3.4-3.2-6z"/><path d="M5 13.5a7 7 0 0 0 14 0"/></svg>
+    <span class="n">75<small>%</small></span></div></div>
+  </div>
+ </section>
+
+ <button class="card white tap" data-n="내 기록">
+  <span class="row"><span class="lbl">전체 보기</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+  <span><span class="big" style="display:block">내 기록</span><span class="sub" style="display:block">써 본 제품 기록하기</span></span>
+ </button>
+
+ <button class="card white tap" data-n="주의 성분">
+  <span class="row"><span class="lbl">전체 보기</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+  <span><span class="big" style="display:block">주의 성분</span><span class="sub" style="display:block">안 맞은 제품의 공통 성분</span></span>
+ </button>
+
+ <button class="card amp tap" data-n="페어링">
+  <img id="imgR" src="img/p5.jpg" alt="" class="ph">
+  <span class="fade"></span>
+  <svg class="arr" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+  <span class="txt"><span class="big" style="display:block">페어링</span><span class="sub" style="display:block">성분이 닮은 제품 찾기</span></span>
+ </button>
+
+</main>
+
+<style>
+.chips{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px}
+.chips::-webkit-scrollbar{display:none}
+.chip{height:52px;flex-shrink:0;border:0;border-radius:26px;background:#fff;color:var(--ink);padding:0 20px;font-size:15px;font-weight:500;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;display:flex;align-items:center;gap:10px;padding:0 6px 0 22px}
+.chip.on .p{width:40px;height:40px;border-radius:20px;background:var(--accent);display:flex;align-items:center;justify-content:center}
+</style>
+<nav class="chips" aria-label="카테고리">
+ <button class="chip on tap" data-n="제품 등록">전체<span class="p" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+ <button class="chip tap" data-n="스킨케어">스킨케어</button>
+ <button class="chip tap" data-n="클렌징">클렌징</button>
+ <button class="chip tap" data-n="선케어">선케어</button>
+ <button class="chip tap" data-n="메이크업">메이크업</button>
+ <button class="chip tap" data-n="마스크팩">마스크팩</button>
+ <button class="chip tap" data-n="헤어케어">헤어케어</button>
+ <button class="chip tap" data-n="바디케어">바디케어</button>
+</nav>
+
+<style>
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translate(-50%,20px);background:rgba(17,17,17,.92);color:#fff;font-size:14px;padding:12px 18px;border-radius:24px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.note{font-size:11px;color:#777;text-align:center;margin:0}
+</style>
+<p class="note">테스트용 시안 · 사진은 Pexels 무료 이미지, 날씨 숫자는 예시입니다</p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<style>
+.sx{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;flex-direction:column}
+.sx.open{display:flex}
+.sx .in{max-width:480px;width:100%;margin:0 auto;display:flex;flex-direction:column;height:100%;padding:calc(env(safe-area-inset-top) + 16px) 14px 0}
+.sx .bar{display:flex;gap:8px;align-items:center}
+.sx .back{width:44px;height:44px;border:0;border-radius:22px;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.sx .q{flex:1;height:48px;border:0;border-radius:24px;background:#fff;padding:0 18px;font:16px 'Noto Sans KR',system-ui,sans-serif;color:var(--ink);outline:none}
+.sx .q:focus-visible{box-shadow:0 0 0 2px var(--ink)}
+.sx .msg{font-size:13px;color:var(--muted);margin:10px 4px 0;min-height:18px}
+.sx .fc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px -14px 0;padding:0 14px}
+.sx .fc::-webkit-scrollbar{display:none}
+.sx .fc button{flex:none;height:36px;border-radius:18px;border:0;background:#fff;color:var(--ink);padding:0 14px;font:500 13px 'Noto Sans KR',system-ui,sans-serif;cursor:pointer}
+.sx .fc button[aria-pressed=true]{background:var(--ink);color:#fff}
+.sx .list{flex:1;overflow-y:auto;margin:10px 0 0;padding-bottom:calc(env(safe-area-inset-bottom) + 20px)}
+.sx .it{display:block;width:100%;text-align:left;border:0;background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.sx .it .b{font-size:12px;color:var(--muted)}
+.sx .it .n{font-size:15px;line-height:1.35;margin-top:2px}
+.sx .it .m{font-size:11px;color:var(--muted);margin-top:4px}
+.sx .empty{text-align:center;padding:56px 16px;color:var(--ink)}
+.sx .empty b{display:block;font-size:20px;font-weight:500}
+.sx .empty span{display:block;font-size:13px;color:var(--muted);margin-top:8px}
+.sx .dt{background:#fff;border-radius:20px;padding:18px 16px;margin-top:10px}
+.sx .dt .n{font-size:19px;line-height:1.35;margin-top:4px}
+.sx .src{font-size:11px;color:var(--muted);margin-top:8px}
+.sx .badge{display:inline-block;font-size:11px;padding:3px 8px;border-radius:10px;background:#F1EEEA;color:#7A5A3A;margin-top:8px}
+.sx ol{margin:14px 0 0;padding-left:28px;font-size:14px;line-height:1.7}
+.sx ol li::marker{color:var(--muted);font-size:12px}
+.sx .raw{font-size:14px;line-height:1.7;margin-top:14px;word-break:keep-all;overflow-wrap:anywhere}
+</style>
+<div class="sx" id="sx" role="dialog" aria-modal="true" aria-label="제품 검색">
+ <div class="in">
+  <div class="bar">
+   <button class="back" id="sxBack" aria-label="닫기"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+   <input class="q" id="sxQ" type="search" placeholder="브랜드나 제품 이름" autocomplete="off" aria-label="브랜드나 제품 이름">
+  </div>
+  <p class="msg" id="sxMsg"></p>
+  <div class="fc" id="sxFc" role="group" aria-label="분류"></div>
+  <div class="list" id="sxList"></div>
+ </div>
+</div>
+
+<style>
+.cm{position:fixed;inset:0;background:rgba(30,25,22,.55);z-index:30;display:none;align-items:flex-end;justify-content:center}
+.cm.open{display:flex}
+.cm .sh{background:#fff;width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom) + 20px);color:var(--ink)}
+.cm img{display:block;width:100%;max-height:44vh;object-fit:contain;border-radius:16px;background:#F1EEEA}
+.cm b{display:block;font-size:19px;font-weight:500;margin-top:16px}
+.cm p{font-size:14px;color:var(--muted);margin:6px 0 0;line-height:1.5}
+.cm .acts{display:flex;gap:8px;margin-top:18px}
+.cm .acts button{flex:1;height:50px;border-radius:25px;border:0;font:500 15px 'Noto Sans KR',system-ui,sans-serif;cursor:pointer}
+.cm .pri{background:var(--ink);color:#fff}.cm .sec{background:#F1EEEA;color:var(--ink)}
+</style>
+<input type="file" id="camIn" accept="image/*" capture="environment" hidden>
+<div class="cm" id="cm" role="dialog" aria-modal="true" aria-label="촬영한 제품">
+ <div class="sh">
+  <img id="camImg" alt="촬영한 제품 사진">
+  <b>사진을 받았어요</b>
+  <p>사진으로 성분을 읽는 기능은 아직 준비중이에요.<br>지금은 제품 이름으로 찾아 주세요.</p>
+  <div class="acts"><button type="button" class="sec" id="camRe">다시 찍기</button><button type="button" class="pri" id="camGo">이름으로 찾기</button></div>
+ </div>
+</div>
+
+<script>
+{
+ const t=document.getElementById('toast');let h;
+ const toast=m=>{t.textContent=m;t.classList.add('show');clearTimeout(h);h=setTimeout(()=>t.classList.remove('show'),1600)};
+ const pos={2:'50% 45%',5:'50% 55%'};
+ document.getElementById('imgL').style.objectPosition=pos[2];
+ document.getElementById('imgR').style.objectPosition=pos[5];
+
+ const CH=['전체','스킨케어','클렌징','선케어','메이크업','마스크팩','헤어케어','바디케어'];
+ const SRC={O:'올리브영 상품정보고시',D:'다이소몰 상품 정보',G:'브랜드 공식몰 상품정보고시'};
+ const sx=document.getElementById('sx'),q=document.getElementById('sxQ'),list=document.getElementById('sxList'),msg=document.getElementById('sxMsg'),fc=document.getElementById('sxFc');
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const norm=s=>String(s).toLowerCase().replace(/\s+/g,'');
+ let IDX=null,KEY=null,loading=null,cat='전체',detail=false;const shards={};
+ const load=()=>loading||(loading=fetch('data/idx.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{IDX=j;KEY=j.map(x=>norm(x[1]+' '+x[2]));}).catch(()=>{loading=null;msg.textContent='데이터를 불러오지 못했어요. 잠시 후 다시 열어 주세요.'}));
+ fc.innerHTML=CH.map(c=>'<button type="button" data-c="'+c+'">'+c+'</button>').join('');
+ const setCat=c=>{cat=c;fc.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c))};
+ fc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setCat(b.dataset.c);render()});
+ const empty=()=>'<div class="empty"><b>아직 준비중이에요</b><span>찾으시는 제품을 알려 주시면 추가할게요</span></div>';
+ const render=()=>{
+  detail=false;
+  if(!IDX){list.innerHTML='';msg.textContent='제품 목록을 불러오는 중이에요…';load().then(()=>{if(IDX)render()});return}
+  const words=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean).map(norm);
+  if(!words.length&&cat==='전체'){msg.textContent='제품 '+IDX.length.toLocaleString()+'개 중에서 찾아요';list.innerHTML='';return}
+  const res=[];
+  for(let i=0;i<IDX.length;i++){
+   if(cat!=='전체'&&IDX[i][3]!==cat)continue;
+   if(words.every(w=>KEY[i].includes(w)))res.push(i);
+  }
+  if(!res.length){msg.textContent='';list.innerHTML=empty();return}
+  msg.textContent=(cat==='전체'?'':cat+' · ')+res.length.toLocaleString()+'개'+(res.length>60?' · 위에서 60개만 보여요':'');
+  list.innerHTML=res.slice(0,60).map(i=>{const x=IDX[i];return '<button type="button" class="it" data-i="'+i+'"><div class="b">'+esc(x[1])+'</div><div class="n">'+esc(x[2])+'</div><div class="m">'+esc(x[3])+(x[4]===2?' · 사진 판독본':'')+'</div></button>'}).join('');
+  list.scrollTop=0;
+ };
+ const show=async i=>{
+  detail=true;const x=IDX[i],k=Math.floor(i/200);
+  list.innerHTML='<div class="dt"><div class="b" style="font-size:13px;color:var(--muted)">'+esc(x[1])+'</div><div class="n">'+esc(x[2])+'</div><p class="msg">전성분을 불러오는 중이에요…</p></div>';msg.textContent='';
+  try{
+   if(!shards[k]){const r=await fetch('data/ing/s'+k+'.json');if(!r.ok)throw 0;shards[k]=await r.json()}
+   const ing=shards[k][i%200]||'';
+   if(!detail)return;
+   const parts=ing.split(/,\s+/).map(s=>s.trim()).filter(Boolean);
+   const body=parts.length>3?'<ol>'+parts.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ol>':'<p class="raw">'+esc(ing)+'</p>';
+   const badge=x[4]===2?'<span class="badge">사진에서 읽은 성분이에요 · 검수 중</span>':x[4]===1?'<span class="badge">표기 정리 중인 제품이에요</span>':'';
+   list.innerHTML='<div class="dt"><div class="b" style="font-size:13px;color:var(--muted)">'+esc(x[1])+'</div><div class="n">'+esc(x[2])+'</div>'+badge+'<div class="src">전성분 '+(parts.length>3?parts.length+'개 · ':'')+'출처: '+esc(SRC[x[0]])+' · 적힌 순서 그대로</div>'+body+'</div>';
+   list.scrollTop=0;
+  }catch(e){list.innerHTML=empty()}
+ };
+ list.addEventListener('click',e=>{const b=e.target.closest('.it');if(b)show(+b.dataset.i)});
+ let tm;q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(render,180)});
+ const open=(c,note)=>{setCat(c||'전체');q.value='';sx.classList.add('open');document.body.style.overflow='hidden';render();if(note)toast(note);setTimeout(()=>q.focus(),50)};
+ const close=()=>{if(detail){render();return}sx.classList.remove('open');document.body.style.overflow=''};
+ document.getElementById('sxBack').addEventListener('click',close);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sx.classList.contains('open'))close()});
+
+ const camIn=document.getElementById('camIn'),cm=document.getElementById('cm'),camImg=document.getElementById('camImg');let camUrl;
+ camIn.addEventListener('change',()=>{const f=camIn.files&&camIn.files[0];if(!f)return;if(camUrl)URL.revokeObjectURL(camUrl);camUrl=URL.createObjectURL(f);camImg.src=camUrl;cm.classList.add('open');camIn.value=''});
+ const camClose=()=>cm.classList.remove('open');
+ document.getElementById('camRe').addEventListener('click',()=>{camClose();camIn.click()});
+ document.getElementById('camGo').addEventListener('click',()=>{camClose();open('전체')});
+ cm.addEventListener('click',e=>{if(e.target===cm)camClose()});
+ document.querySelectorAll('[data-n]').forEach(b=>b.addEventListener('click',()=>{
+  const n=b.dataset.n;
+  if(n==='검색')return open();
+  if(n==='성분확인'||n==='제품 등록')return camIn.click();
+  if(CH.includes(n))return open(n);
+  toast(n+' — 준비 중');
+ }));
+}
+</script>
+</body>
+</html>
