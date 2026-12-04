@@ -203,6 +203,10 @@ button,a{font-family:inherit;color:inherit;text-decoration:none}
  document.getElementById('imgL').style.objectPosition=pos[2];
  document.getElementById('imgR').style.objectPosition=pos[5];
 
+ const SB_URL='https://jtufhejmunonwvxwgqmz.supabase.co',SB_KEY='sb_publishable_MiIBe5s9X6lktwFpzxzjMw_Llyjk1Rl';
+ const SID=(()=>{try{let v=localStorage.getItem('hv-sid');if(!v){v=Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.setItem('hv-sid',v)}return v}catch(e){return 'n-'+Math.random().toString(36).slice(2,12)}})();
+ const logEv=o=>{if(!SB_KEY||SB_KEY.indexOf('PUBLISHABLE')===0)return;try{fetch(SB_URL+'/rest/v1/search_logs',{method:'POST',keepalive:true,headers:{'apikey':SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(Object.assign({session_id:SID},o))}).catch(()=>{})}catch(e){}};
+ let logT,lastLogged='';
  const CH=['전체','스킨케어','클렌징','선케어','메이크업','마스크팩','헤어케어','바디케어'];
  const SRC={O:'올리브영 상품정보고시',D:'다이소몰 상품 정보',G:'브랜드 공식몰 상품정보고시'};
  const sx=document.getElementById('sx'),q=document.getElementById('sxQ'),list=document.getElementById('sxList'),msg=document.getElementById('sxMsg'),fc=document.getElementById('sxFc');
@@ -218,12 +222,15 @@ button,a{font-family:inherit;color:inherit;text-decoration:none}
   detail=false;
   if(!IDX){list.innerHTML='';msg.textContent='제품 목록을 불러오는 중이에요…';load().then(()=>{if(IDX)render()});return}
   const words=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean).map(norm);
-  if(!words.length&&cat==='전체'){msg.textContent='제품 '+IDX.length.toLocaleString()+'개 중에서 찾아요';list.innerHTML='';return}
+  clearTimeout(logT);
+  if(!words.length&&cat==='전체'){msg.textContent='제품 '+IDX.length.toLocaleString()+'개 중에서 찾아요 · 검색어는 개선을 위해 익명으로 기록돼요';list.innerHTML='';return}
   const res=[];
   for(let i=0;i<IDX.length;i++){
    if(cat!=='전체'&&IDX[i][3]!==cat)continue;
    if(words.every(w=>KEY[i].includes(w)))res.push(i);
   }
+  const qv=q.value.trim();
+  if(qv){const n=res.length,c=cat;logT=setTimeout(()=>{const k=qv+'|'+c;if(k!==lastLogged){lastLogged=k;logEv({kind:'search',query:qv.slice(0,100),category:c==='전체'?null:c,result_count:n})}},1500)}
   if(!res.length){msg.textContent='';list.innerHTML=empty();return}
   msg.textContent=(cat==='전체'?'':cat+' · ')+res.length.toLocaleString()+'개'+(res.length>60?' · 위에서 60개만 보여요':'');
   list.innerHTML=res.slice(0,60).map(i=>{const x=IDX[i];return '<button type="button" class="it" data-i="'+i+'"><div class="b">'+esc(x[1])+'</div><div class="n">'+esc(x[2])+'</div><div class="m">'+esc(x[3])+(x[4]===2?' · 사진 판독본':'')+'</div></button>'}).join('');
@@ -231,6 +238,7 @@ button,a{font-family:inherit;color:inherit;text-decoration:none}
  };
  const show=async i=>{
   detail=true;const x=IDX[i],k=Math.floor(i/200);
+  logEv({kind:'view',query:q.value.trim().slice(0,100)||null,category:cat==='전체'?null:cat,product_src:x[0],product_name:(x[1]+' '+x[2]).slice(0,200)});
   list.innerHTML='<div class="dt"><div class="b" style="font-size:13px;color:var(--muted)">'+esc(x[1])+'</div><div class="n">'+esc(x[2])+'</div><p class="msg">전성분을 불러오는 중이에요…</p></div>';msg.textContent='';
   try{
    if(!shards[k]){const r=await fetch('data/ing/s'+k+'.json');if(!r.ok)throw 0;shards[k]=await r.json()}
@@ -251,7 +259,7 @@ button,a{font-family:inherit;color:inherit;text-decoration:none}
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sx.classList.contains('open'))close()});
 
  const camIn=document.getElementById('camIn'),cm=document.getElementById('cm'),camImg=document.getElementById('camImg');let camUrl;
- camIn.addEventListener('change',()=>{const f=camIn.files&&camIn.files[0];if(!f)return;if(camUrl)URL.revokeObjectURL(camUrl);camUrl=URL.createObjectURL(f);camImg.src=camUrl;cm.classList.add('open');camIn.value=''});
+ camIn.addEventListener('change',()=>{const f=camIn.files&&camIn.files[0];if(!f)return;if(camUrl)URL.revokeObjectURL(camUrl);camUrl=URL.createObjectURL(f);camImg.src=camUrl;cm.classList.add('open');logEv({kind:'camera'});camIn.value=''});
  const camClose=()=>cm.classList.remove('open');
  document.getElementById('camRe').addEventListener('click',()=>{camClose();camIn.click()});
  document.getElementById('camGo').addEventListener('click',()=>{camClose();open('전체')});
