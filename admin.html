@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>의견 종합 · 관리자</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F4F2EF;color:#2B2624;font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;font-size:14px;line-height:1.6}
+.w{max-width:760px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:22px;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:#7A736F;font-size:12.5px;margin:0 0 18px}
+.box{background:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+label{display:block;font-size:12.5px;font-weight:700;margin:0 0 6px}
+input,select{width:100%;height:44px;border:1.5px solid #ddd;border-radius:12px;padding:0 12px;font:inherit;font-size:15px}
+.row{display:grid;grid-template-columns:1fr 150px;gap:10px}
+button{margin-top:12px;width:100%;height:48px;border:0;border-radius:999px;background:#E8561E;color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+button[disabled]{opacity:.5}
+#out{white-space:pre-wrap;word-break:keep-all;font-size:14.5px;line-height:1.75}
+.err{color:#d9472b}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid #eee;vertical-align:top}
+th{color:#7A736F;font-weight:700}
+.tag{display:inline-block;background:#F3F0EA;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>의견 종합</h1>
+  <p class="sub">"이런 게 있으면 좋겠어요"로 들어온 의견을 AI가 주제별로 묶어 정리합니다. 관리자 비밀번호는 이 기기에만 저장됩니다.</p>
+  <div class="box">
+    <div class="row">
+      <div><label for="k">관리자 비밀번호 (HV_ADMIN_KEY)</label><input id="k" type="password" autocomplete="off"></div>
+      <div><label for="app">앱</label><select id="app"><option value="hivanity">안녕화장대</option><option value="hoiva">호이바</option><option value="all">전체</option></select></div>
+    </div>
+    <button id="go">의견 종합하기</button>
+  </div>
+  <div class="box" id="res" hidden><div id="out"></div></div>
+  <div class="box" id="raw" hidden><label>원문 <span id="cnt"></span></label><table><thead><tr><th>분류</th><th>정리</th><th>원문</th></tr></thead><tbody id="tb"></tbody></table></div>
+</div>
+<script>
+var URL_='https://jtufhejmunonwvxwgqmz.supabase.co/functions/v1/bright-endpoint';
+var $=function(i){return document.getElementById(i)};
+try{$('k').value=localStorage.getItem('hv.admin')||''}catch(_){}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+$('go').onclick=function(){
+  var k=$('k').value.trim();if(!k){$('k').focus();return}
+  try{localStorage.setItem('hv.admin',k)}catch(_){}
+  var b=this,t0=Date.now();b.disabled=true;$('res').hidden=false;$('out').className='';
+  var tick=setInterval(function(){$('out').textContent='정리하는 중… '+Math.round((Date.now()-t0)/1000)+'초'},300);
+  fetch(URL_,{method:'POST',headers:{'content-type':'application/json','x-admin-key':k},body:JSON.stringify({mode:'digest',app:$('app').value})})
+    .then(function(r){return r.json()})
+    .then(function(d){
+      clearInterval(tick);b.disabled=false;
+      if(!d.ok){$('out').className='err';$('out').textContent=d.error||'실패했습니다';}
+      else $('out').textContent=d.text;
+      var rows=d.rows||[];$('raw').hidden=!rows.length;$('cnt').textContent=rows.length+'건';
+      $('tb').innerHTML=rows.map(function(r){return '<tr><td><span class="tag">'+esc(r.app==='hoiva'?'호이바':'화장대')+'</span><br><span class="tag">'+esc(r.category||'')+'</span></td><td>'+esc(r.title||'')+'</td><td>'+esc(r.raw)+'</td></tr>'}).join('');
+    })
+    .catch(function(e){clearInterval(tick);b.disabled=false;$('out').className='err';$('out').textContent='연결 실패: '+e});
+};
+</script>
+</body>
+</html>
