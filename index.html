@@ -284,6 +284,109 @@ body.is-home .wrap{padding-block:10px 22px}
 .idea-btn{display:block;margin:18px auto 0;border-radius:999px;padding:11px 18px;font-size:13px;font-weight:700;background:var(--surface);border:1px solid var(--line);color:var(--ink);box-shadow:var(--shadow)}
 .idea-ta{width:100%;min-height:120px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);padding:12px 14px;font:inherit;font-size:15px;color:var(--ink);resize:vertical;outline:0}
 .idea-ta:focus{border-color:var(--accent)}
+
+/* ════ v25 ════ */
+.hv-shot{cursor:pointer}
+.hv-aic{position:absolute;top:16px;right:14px;width:40px;height:40px;border-radius:20px;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;gap:1px;color:#68615D;font:800 13px/1 'Noto Sans KR',var(--f-body);letter-spacing:.2px;z-index:2}
+.hv-rec{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.hv-rec .rh{color:#fff;font-size:26px;font-weight:400;letter-spacing:-.8px;margin:0 0 4px 6px}
+.hv-rec button{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.93);border-radius:14px;padding:9px 10px;color:#4E4844;text-align:left;width:100%}
+.hv-rec i{width:10px;height:10px;border-radius:5px;flex:none}
+.hv-rec b{flex:1;min-width:0;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hv-rec small{font-size:11px;color:#8E8783;flex:none}
+.hv-ask{display:flex;align-items:center;gap:10px;height:56px;margin-top:18px;background:#fff;border-radius:28px;padding:0 6px 0 8px;font-family:'Noto Sans KR',var(--f-body);transition:box-shadow .25s}
+.hv-ask .aib{flex:none;display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 14px;border-radius:20px;background:#68615D;color:#fff;font-size:13.5px;font-weight:700;letter-spacing:.3px;line-height:1}
+.hv-ask .ph{flex:1;min-width:0;text-align:left;color:#8E8783;font-size:15px;font-weight:500;height:100%}
+.hv-ask .cam{flex:none;width:44px;height:44px;border-radius:22px;background:#E8561E;display:flex;align-items:center;justify-content:center}
+.hv-ask.glow{box-shadow:0 0 0 3px rgba(232,86,30,.35),0 6px 18px rgba(232,86,30,.25)}
+.hv-ask.flash{box-shadow:0 0 0 4px rgba(232,86,30,.6),0 6px 22px rgba(232,86,30,.4)}
+.hv-ask.in{margin:0;box-shadow:0 0 0 2px #68615D}
+.hv-ask.in input{flex:1;min-width:0;border:0;outline:0;background:none;font:500 15px 'Noto Sans KR',var(--f-body);color:#4E4844}
+.hv-ask.in input::placeholder{color:#8E8783}
+#rs{position:fixed;inset:0;z-index:45}
+.rs-dim{position:absolute;inset:0;background:rgba(40,36,34,.42);animation:rsfade .2s}
+.rs-sheet{position:absolute;left:0;right:0;bottom:0;max-width:620px;margin:0 auto;height:86vh;height:86dvh;background:#F4F2EF;border-radius:28px 28px 0 0;padding:8px 14px 0;display:flex;flex-direction:column;font-family:'Noto Sans KR',var(--f-body);color:#4E4844;animation:rsup .28s cubic-bezier(.2,.8,.2,1)}
+#rs[data-mode="ask"] .rs-sheet,#rs[data-mode="cand"] .rs-sheet{height:auto;max-height:86vh;max-height:86dvh}
+@keyframes rsup{from{transform:translateY(40%);opacity:.4}to{transform:none;opacity:1}}
+@keyframes rsfade{from{opacity:0}to{opacity:1}}
+.rs-grab{display:block;width:60px;height:22px;margin:0 auto 2px;position:relative}
+.rs-grab:after{content:"";position:absolute;left:10px;right:10px;top:8px;height:5px;border-radius:3px;background:#D6D2CD}
+.rs-body{flex:1;min-height:0;overflow:auto;scrollbar-width:none;padding-bottom:6px}
+.rs-body::-webkit-scrollbar{display:none}
+.rs-bar{padding:10px 0 calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid #E6E2DD;margin:0 -14px;padding-left:14px;padding-right:14px}
+.rs-h{margin:2px 4px 4px;font-size:19px;font-weight:700;letter-spacing:-.4px}
+.rs-read{display:flex;align-items:center;gap:6px;margin:0 4px 12px;font-size:12.5px;color:#8E8783}
+.tagai{display:inline-flex;align-items:center;flex:none;height:22px;padding:0 8px;border-radius:11px;background:#68615D;color:#fff;font-size:11px;font-weight:700}
+.cand{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border-radius:18px;padding:10px 12px;margin-bottom:8px}
+.cand .th{width:50px;height:50px;border-radius:12px;background:#ECE8E3;flex:none;display:flex;align-items:center;justify-content:center;color:#A39B95;font-size:16px;font-weight:700}
+.cand .tx{flex:1;min-width:0}.cand .b{display:block;font-size:11.5px;color:#8E8783}.cand .n{display:block;font-size:14.5px;font-weight:600;line-height:1.35}
+.cand .m{display:block;font-size:11px;color:#A39B95;margin-top:2px}
+.cand .ok{flex:none;height:34px;padding:0 13px;border-radius:17px;background:#E8561E;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center}
+.cand.best{box-shadow:inset 0 0 0 2px #E8561E}
+.rs-none{display:block;width:100%;text-align:center;color:#8E8783;font-size:13.5px;padding:10px 0 12px}
+.rs-box{background:#fff;border-radius:20px;padding:14px 16px;margin-bottom:10px;font-size:13.5px;line-height:1.6}
+.rs-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.rs-btns button{height:44px;border-radius:22px;font-size:14px;font-weight:600;background:#F1EEEA;color:#4E4844}
+.rs-btns button.pri{background:#E8561E;color:#fff}
+.prod{background:#fff;border-radius:20px;padding:14px 16px;margin-bottom:10px}
+.prod .b{font-size:12px;color:#E8561E;font-weight:700}.prod .n{font-size:16.5px;font-weight:700;margin-top:2px;line-height:1.35;letter-spacing:-.3px}.prod .m{font-size:12px;color:#8E8783;margin-top:3px}
+.ingr{font-size:12.5px;color:#8E8783;line-height:1.65;margin-top:10px;padding-top:10px;border-top:1px solid #F0EDE9}
+.ingr b{color:#4E4844}.ingr u{cursor:pointer;color:#68615D;text-underline-offset:3px}
+.ingr .chips{margin-top:8px}
+.rec{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.rec button{height:46px;border-radius:23px;font-size:14px;font-weight:600}
+.rec .y{background:#E7F2EA;color:#2E7D52}.rec .n2{background:#FBEAE4;color:#C2462B}
+.rec .y.on{background:#2E7D52;color:#fff}.rec .n2.on{background:#C2462B;color:#fff}
+.wrong{display:block;margin:8px 0 0 auto;font-size:12px;color:#8E8783;text-decoration:underline;text-underline-offset:3px}
+.tier{background:#fff;border-radius:20px;overflow:hidden;margin-bottom:10px}
+.tr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 16px;border-bottom:1px solid #F0EDE9}
+.tier>:last-child{border-bottom:0}
+.tr .dot{width:12px;height:12px;border-radius:6px;flex:none}
+.tr .lb{flex:1;font-size:15px;font-weight:600}
+.tr .lb small{display:block;font-size:11.5px;font-weight:400;color:#8E8783;margin-top:1px}
+.tr .ct{font-size:22px;font-weight:300;letter-spacing:-.5px}.tr .ct small{font-size:12px;margin-left:1px}
+.tr .ar{color:#B0A8A2;font-size:13px;width:10px}
+.tr.g .dot{background:#3E9B6A}.tr.y .dot{background:#E8A513}.tr.r .dot{background:#D9472B}
+.tr.r .ct.on{color:#D9472B;font-weight:500}
+.tc{padding:2px 16px 14px 40px;border-bottom:1px solid #F0EDE9}
+.tc .chips{margin-top:0}
+.tc em{display:block;font-style:normal;font-size:11.5px;color:#8E8783;margin-top:8px;line-height:1.5}
+.tc .e{font-size:12.5px;color:#8E8783}
+.chip.warn{background:#FFF3D6;color:#9A6A00;font-weight:600}
+.chip.warn small{font-weight:400;opacity:.8;margin-left:3px}
+.qa{display:flex;flex-direction:column;gap:8px;margin:4px 0 6px}
+.q{align-self:flex-end;max-width:80%;background:#68615D;color:#fff;border-radius:18px 18px 4px 18px;padding:9px 14px;font-size:14px;line-height:1.5}
+.a{display:flex;gap:8px;align-items:flex-start;max-width:94%;background:#fff;border-radius:18px 18px 18px 4px;padding:10px 12px;font-size:14.5px;line-height:1.55}
+.a .tagai{margin-top:1px}
+.a.wait span{color:#A39B95}
+.a.err span{color:#C2462B;font-size:13px}
+.ask-hd{font-size:13px;color:#8E8783;margin:4px 4px 10px}
+.ask-chips{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:8px}
+.ask-chips button{background:#fff;border-radius:18px;padding:9px 14px;font-size:14px;color:#4E4844;font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.04);text-align:left}
+.mn-sec{font-size:12px;font-weight:700;color:#8E8783;margin:22px 6px 10px}
+.mn-chips{display:flex;flex-wrap:wrap;gap:8px}
+.mn-chips button{height:46px;padding:0 18px;border-radius:23px;background:#fff;font-size:15px;font-weight:500;color:#68615D}
+.mn-list{background:#fff;border-radius:22px;overflow:hidden}
+.mn-list button,.mn-list div{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:17px 18px;border-bottom:1px solid #EFEDEA;font-size:16px;color:#68615D}
+.mn-list>:last-child{border-bottom:0}
+.mn-list small{color:#8E8783;font-size:13px}
+.mn-note{font-size:12.5px;color:#8E8783;line-height:1.6;margin:10px 6px 0}
+
+/* ════ v26 ════ */
+#wx{cursor:pointer}
+.stamp{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:#8E8783}
+.stamp i{font-style:normal;background:#F1EEEA;border-radius:10px;padding:2px 8px}
+.credit{display:flex;align-items:center;gap:6px;margin:2px 4px 8px;font-size:12.5px;color:#68615D;font-weight:600}
+.credit .tagai{background:#E8561E}
+.chip .cnt{font-weight:400;opacity:.85;margin-left:4px;font-size:.9em}
+.conf{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:9px;font-size:11px;font-weight:700;background:#FBEAE4;color:#C2462B}
+.conf.l{background:#F1EEEA;color:#8E8783}.conf.m{background:#FFF3D6;color:#9A6A00}
+.bk{background:#fff;border-radius:22px;padding:16px 18px}
+.bk p{font-size:13px;color:#68615D;line-height:1.6;margin:0 0 12px}
+.bk p b{color:#4E4844}
+.bk .rs-btns{margin-top:0}
+.bk small{display:block;margin-top:10px;font-size:11.5px;color:#8E8783}
+.bk-warn{color:#C2462B!important}
 </style>
 </head>
 <body>
@@ -303,23 +406,18 @@ body.is-home .wrap{padding-block:10px 22px}
   <div id="v-home" hidden>
     <header class="hv-top">
       <h1>HiVanity<span class="beta">Beta</span></h1>
-      <button class="hv-round" id="hvsearch" aria-label="제품·성분 검색">
-        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <button class="hv-round" id="hvsearch" aria-label="메뉴">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </header>
     <div class="hv-grid">
-      <button class="hv-card hv-shot" data-go="scan">
-        <img class="hv-ph" src="img/p2.jpg" alt="" style="object-position:50% 45%">
-        <span class="hv-shade"></span>
-        <span class="hv-plus" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        <span class="hv-txt"><span class="h">성분확인</span><span class="s">제품을 촬영해 보세요</span></span>
-      </button>
-      <section class="hv-card hv-wx" aria-label="오늘의 피부 날씨">
-        <div><span class="t">오늘의 피부 날씨</span><span class="loc"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>서울 영등포구</span></div>
+      <div class="hv-card hv-shot" id="hvshot" role="button" tabindex="0" aria-label="성분확인 — 제품 촬영"></div>
+      <section class="hv-card hv-wx" id="wx" role="button" tabindex="0" aria-label="오늘의 피부 날씨">
+        <div><span class="t">오늘의 피부 날씨</span><span class="loc"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg><span id="wxloc">눌러서 내 지역 보기</span></span></div>
         <div class="vals">
-          <div><div class="k">온도</div><div class="v"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6.5l2.5-2M9.5 19.5L12 17.5l2.5 2"/><circle cx="12" cy="12" r="1.6"/></svg><span class="n">22<small>°C</small></span></div></div>
+          <div><div class="k">온도</div><div class="v"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6.5l2.5-2M9.5 19.5L12 17.5l2.5 2"/><circle cx="12" cy="12" r="1.6"/></svg><span class="n" id="wxt">–<small>°C</small></span></div></div>
           <hr>
-          <div><div class="k">습도</div><div class="v"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M12 4c-2 2.6-3.2 4.4-3.2 6a3.2 3.2 0 0 0 6.4 0c0-1.6-1.2-3.4-3.2-6z"/><path d="M5 13.5a7 7 0 0 0 14 0"/></svg><span class="n">75<small>%</small></span></div></div>
+          <div><div class="k">습도</div><div class="v"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M12 4c-2 2.6-3.2 4.4-3.2 6a3.2 3.2 0 0 0 6.4 0c0-1.6-1.2-3.4-3.2-6z"/><path d="M5 13.5a7 7 0 0 0 14 0"/></svg><span class="n" id="wxh">–<small>%</small></span></div></div>
         </div>
       </section>
       <button class="hv-card hv-white" data-go="mine">
@@ -337,20 +435,14 @@ body.is-home .wrap{padding-block:10px 22px}
         <span class="hv-txt2"><span class="big">페어링</span><span class="sub2">성분이 닮은 제품 찾기</span></span>
       </button>
     </div>
-    <nav class="hv-chips" aria-label="분류" id="hvchips">
-      <button class="hv-chip on" data-cat="전체">전체<span class="p" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-      <button class="hv-chip" data-cat="스킨케어">스킨케어</button>
-      <button class="hv-chip" data-cat="클렌징">클렌징</button>
-      <button class="hv-chip" data-cat="선케어">선케어</button>
-      <button class="hv-chip" data-cat="메이크업">메이크업</button>
-      <button class="hv-chip" data-cat="마스크팩">마스크팩</button>
-      <button class="hv-chip" data-cat="헤어케어">헤어케어</button>
-      <button class="hv-chip" data-cat="바디케어">바디케어</button>
-    </nav>
+    <div class="hv-ask" id="homeask">
+      <button class="aib" data-ask="1" aria-label="AI에게 묻기">✦ AI</button>
+      <button class="ph" data-ask="1">제품을 촬영해 보세요</button>
+      <button class="cam" id="homecam" aria-label="제품 촬영"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.4-2h7.2L17 8h3v11H4Z"/><circle cx="12" cy="13" r="3.4"/></svg></button>
+    </div>
     <span id="n-safe" hidden>0</span>
-    <button class="idea-btn" data-idea="1">💬 이런 게 있으면 좋겠어요</button>
-    <p id="ver" style="text-align:center;color:var(--muted);font-size:10.5px;margin:20px 0 0">HiVanity v24</p>
-    <p style="text-align:center;color:var(--muted);font-size:10.5px;margin:4px 16px 0;line-height:1.5">더 나아지도록 찍은 제품명과 못 찾은 기록을 익명으로 모아요 · 사진과 개인정보는 저장하지 않아요 · 날씨 숫자는 예시입니다</p>
+    <p id="ver" style="text-align:center;color:var(--muted);font-size:10.5px;margin:20px 0 0">HiVanity v26</p>
+    <p style="text-align:center;color:var(--muted);font-size:10.5px;margin:4px 16px 0;line-height:1.5">더 나아지도록 찍은 제품명과 못 찾은 기록을 익명으로 모아요 · 사진과 개인정보는 저장하지 않아요 · 기록할 때 그날 날씨와 지역(구 단위)을 함께 남겨요</p>
   </div>
 
   <!-- 검색 결과 -->
@@ -395,6 +487,18 @@ body.is-home .wrap{padding-block:10px 22px}
     <button id="camclose" style="color:#fff;font-size:14px;font-weight:700;padding:10px 14px">닫기</button>
     <button id="camsnap" aria-label="찍기" style="width:66px;height:66px;border-radius:50%;background:#fff;border:5px solid rgba(255,255,255,.35)"></button>
     <button id="camlib" style="color:#fff;font-size:14px;font-weight:700;padding:10px 14px">보관함</button>
+  </div>
+</div>
+<div id="rs" hidden>
+  <div class="rs-dim" id="rsdim"></div>
+  <div class="rs-sheet" id="rssheet" role="dialog" aria-label="성분 확인">
+    <button class="rs-grab" id="rsgrab" aria-label="닫기"></button>
+    <div class="rs-body" id="rsbody"></div>
+    <div class="rs-bar"><div class="hv-ask in">
+      <span class="aib">✦ AI</span>
+      <input id="rsq" type="text" autocomplete="off" enterkeyhint="send" maxlength="200">
+      <button class="cam" id="rsbtn" aria-label="촬영"></button>
+    </div></div>
   </div>
 </div>
 <div id="toast" hidden style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:500;padding:9px 16px;border-radius:999px;box-shadow:var(--shadow);max-width:88%;text-align:center">버튼이 눌렸습니다</div>
@@ -506,7 +610,7 @@ function load(){
       ready=true;
       setTimeout(function(){$('load').hidden=true;go('home');
         if(pendingShot){var ps=pendingShot;pendingShot=null;runShot(ps)}
-        else if(pendingP){var pp=pendingP;pendingP=null;$('listh').textContent='사진 읽는 중';$('results').innerHTML='<p class="empty" id="camstat">사진을 준비하고 있습니다…</p>';go('list');sendPrep(pp)}},150);
+        else if(pendingP){var pp=pendingP;pendingP=null;scanLoading();sendPrep(pp)}},150);
     })
     .catch(function(e){
       clearInterval(tick);
@@ -514,7 +618,7 @@ function load(){
     });
 }
 load();
-var APP_V=24;
+var APP_V=26;
 try{$('ver').textContent='HiVanity v'+APP_V+' · '+(navigator.standalone?'홈 화면 모드':'브라우저 모드')}catch(e){}
 /* ---- 자동 업데이트: 열 때마다 서버의 최신 버전 번호를 확인하고, 더 새 것이 있으면 스스로 바꾼다 ---- */
 function checkUpdate(){
@@ -537,19 +641,22 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)chec
 function hideAll(){['v-home','v-list','v-detail','v-page'].forEach(function(i){$(i).hidden=true})}
 function go(v,arg){
   if(!ready)return;
+  if(v==='detail'){openResult(arg);return}
+  closeRS(true);
   hideAll();
   document.body.classList.toggle('is-home',v==='home');document.body.classList.remove('searching');
   document.querySelectorAll('.tab').forEach(function(t){
     if(t.dataset.go===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
   if(v==='home'){if(window._pendingV){location.replace(location.pathname+'?v='+window._pendingV);return}counts();$('v-home').hidden=false;lastView='home';scrollTo(0,0);return}
   if(v==='list'){$('v-list').hidden=false;lastView='list';scrollTo(0,0);return}
-  if(v==='detail'){detail(arg);$('v-detail').hidden=false;scrollTo(0,0);return}
+  if(v==='detail'){openResult(arg);return}
   if(v==='mine'){pageMine()}
   else if(v==='safe'){pageSafe()}
   else if(v==='trig'){pageTrig()}
   else if(v==='scan'){openCam();return}
   else if(v==='soon'){pageSoon()}
   else if(v==='twins'){pageTwins(arg)}
+  else if(v==='menu'){pageMenu()}
   else{go('home');return}
   $('v-page').hidden=false;lastView=v;scrollTo(0,0);
 }
@@ -561,14 +668,13 @@ document.addEventListener('click',function(e){
 
 
 /* ---- HiVanity 홈: 검색 버튼 · 분류 칩 ---- */
-$('hvsearch').addEventListener('click',function(){document.body.classList.add('searching');var q=$('q');q.focus();scrollTo(0,0)});
+$('hvsearch').addEventListener('click',function(){go('menu')});
 function catOf(c){var a=String(c||'').split('>').map(function(x){return x.trim()}),t=a[0],s=a[1]||'';
   if(t==='더모 코스메틱')t=s;
   if(t==='맨즈케어')t=({'남성스킨케어':'스킨케어','쉐이빙':'바디케어','남성헤어케어':'헤어케어'})[s]||'기타';
   if(t==='배쓰&바디')t='바디케어';if(t==='헤어')t='헤어케어';return t}
-$('hvchips').addEventListener('click',function(e){
+document.addEventListener('click',function(e){
   var b=e.target.closest('[data-cat]');if(!b||!ready)return;var c=b.dataset.cat;
-  if(c==='전체'){openCam();return}
   var hit=[];for(var i=0;i<P.length;i++){if(catOf(P[i][2])===c&&P[i][4].length)hit.push(i)}
   blog('chip',{cat:c,n:hit.length});
   $('photo').hidden=true;
@@ -582,6 +688,7 @@ function counts(){
   $('n-mine').textContent=n;
   $('n-safe').textContent=Object.keys(s.ok).length;
   $('n-trig').textContent=s.trig.length;
+  renderShot();
 }
 
 /* ---- 카메라 → 사진 읽기 → 제품 찾기 ---- */
@@ -608,8 +715,7 @@ function openCam(){
   .then(function(st){camStream=st;var v=$('camvid');v.srcObject=st;$('camview').hidden=false;$('toast').hidden=true;return v.play()})
   .catch(function(e){
     toast('카메라를 못 켰습니다 ('+(e&&e.name)+')',5000);
-    camFail('카메라를 켜지 못했습니다. 아래에서 보관함으로 고르거나, 검색창에 브랜드를 쳐 보세요.');
-    go('list');
+    camFail('카메라를 켜지 못했습니다. 보관함에서 사진을 고르거나, 아래 바에 브랜드를 적어 보세요.');
   });
 }
 function closeCam(){if(camStream){camStream.getTracks().forEach(function(t){t.stop()});camStream=null}$('camview').hidden=true}
@@ -627,9 +733,7 @@ $('camsnap').addEventListener('click',function(){
   var im=$('photo');im.src=url;im.hidden=false;
   var p={b64:url.split(',')[1],mime:'image/jpeg'};
   if(!ready){pendingP=p;return}
-  $('listh').textContent='사진 읽는 중';
-  $('results').innerHTML='<p class="empty" id="camstat">사진을 준비하고 있습니다…</p>';
-  go('list');
+  scanLoading();
   sendPrep(p);
 });
 /* 카메라는 <label for="shot">이 직접 연다 — 스크립트로 대신 누르면 일부 폰·앱 안 브라우저가 막는다.
@@ -781,10 +885,7 @@ $('shot').addEventListener('change',function(){
   runShot(f);
 });
 function runShot(f){
-  var im=$('photo');im.src=URL.createObjectURL(f);im.hidden=false;
-  $('listh').textContent='사진 읽는 중';
-  $('results').innerHTML='<p class="empty" id="camstat">사진을 준비하고 있습니다…</p>';
-  go('list');
+  scanLoading();
   prep(f).then(function(p){
     if(!p){camFail('사진을 읽지 못했습니다.');return}
     sendPrep(p);
@@ -1106,7 +1207,7 @@ document.addEventListener('click',function(e){
 });
 /* ---- 이런 게 있으면 좋겠어요: 적어 보내면 AI가 한 줄로 정리해 모아 둔다 ---- */
 document.addEventListener('click',function(e){
-  if(!e.target.closest('[data-idea]'))return;
+  var ie=e.target.closest('[data-idea]');if(!ie)return;
   closeSheet();
   document.body.insertAdjacentHTML('beforeend','<div class="dim"></div><div class="sheet" role="dialog" aria-label="의견 보내기"><h3>이런 게 있으면 좋겠어요</h3>'
     +'<p>불편했던 점, 있었으면 하는 기능, 성분이 이상한 제품 무엇이든 편하게 적어 주세요. AI가 정리해서 만드는 사람에게 전달해요.<br>이름·연락처 같은 개인정보는 적지 말아 주세요.</p>'
@@ -1125,8 +1226,480 @@ document.addEventListener('click',function(e){
       $('ideata').value='';sb.remove();sh.querySelector('.later').textContent='닫기';
     }).catch(function(){$('ideanext').innerHTML='<div class="done wait">'+esc(aiErr(null))+'</div>';sb.disabled=false;sb.textContent='다시 보내기'});
   });
+  if(ie.dataset.prefill)$('ideata').value=ie.dataset.prefill;
   setTimeout(function(){$('ideata').focus()},100);
 });
+
+/* ════════════ v25 ════════════
+   홈: 성분확인 카드(처음 / 최근 확인) · 아래 AI 바
+   시트(#rs): cand = 이 제품이 맞나요? · result = 제품→3단계→AI 채팅 · ask = 무엇이든 묻기
+   원칙: AI 답은 최대 두 문장. 길게 늘어놓지 않는다. */
+
+/* ---- '확인해 보세요' 기준: 식약처 표시 대상 알레르기 유발 향 성분 25종 · 보존제 · 향료 · 알코올 · 타르색소 ---- */
+var ALLERGEN25=['아밀신남알','벤질알코올','신나밀알코올','시트랄','유제놀','하이드록시시트로넬알','아이소유제놀','아밀신나밀알코올','벤질살리실레이트','신남알','쿠마린','제라니올','아니스알코올','벤질신나메이트','파네솔','부틸페닐메틸프로피오날','리날룰','벤질벤조에이트','시트로넬올','헥실신남알','리모넨','메틸2-옥티노에이트','알파-아이소메틸아이오논','참나무이끼추출물','나무이끼추출물'];
+var PRESERV=['페녹시에탄올','파라벤','소듐벤조에이트','포타슘소르베이트','벤조익애씨드','소르빅애씨드','클로페네신','메칠아이소치아졸리논','메틸아이소치아졸리논','메칠클로로아이소치아졸리논','메틸클로로아이소치아졸리논','디엠디엠하이단토인','이미다졸리디닐우레아','다이아졸리디닐우레아','디하이드로아세틱애씨드','데하이드로아세틱애씨드','트라이클로산','클로르헥시딘'];
+function nz(x){return String(x||'').replace(/[\s\-·,()]/g,'').toLowerCase()}
+var _AL=ALLERGEN25.map(nz),_PR=PRESERV.map(nz),SENS={};
+function sensOf(n){
+  if(SENS[n]!=null)return SENS[n];var k=nz(n),r='';
+  if(_AL.some(function(a){return k===a||k.indexOf(a)>-1}))r='알레르기 유발 향 성분';
+  else if(_PR.some(function(a){return k.indexOf(a)>-1}))r='보존제';
+  else if(k==='향료'||k==='향')r='향료';
+  else if(/^(에탄올|알코올|변성알코올|알코올변성|sd알코올)/.test(k))r='알코올';
+  else if(/(적색|황색|청색|녹색|등색|자색|흑색)(제)?\d+호/.test(k))r='타르색소';
+  SENS[n]=r;return r;
+}
+
+/* ---- 3단계 계산 ---- */
+function tiersOf(i){
+  var s=sets(),tr={};s.trig.forEach(function(t){tr[t]=1});
+  var g=[],y=[],r=[];
+  P[i][4].forEach(function(x){
+    if(tr[x])r.push(x);
+    else{var w=sensOf(V[x]);if(w)y.push({x:x,why:w});else if(s.ok[x])g.push(x)}
+  });
+  var from=[];if(r.length){for(var k in MY){if(MY[k]==='no'&&P[k]&&r.some(function(x){return P[k][4].indexOf(x)>-1}))from.push(+k)}}
+  return{g:g,y:y,r:r,from:from,okN:s.okN,badN:s.badN};
+}
+
+/* ---- 최근 확인 ---- */
+function recentIds(){try{return JSON.parse(localStorage.getItem('bdiary.recent')||'[]')}catch(_){return[]}}
+function pushRecent(i){var id=P[i][6],a=recentIds().filter(function(x){return x!==id});a.unshift(id);try{localStorage.setItem('bdiary.recent',JSON.stringify(a.slice(0,10)))}catch(_){}}
+function recentIdx(){var map={},out=[];for(var i=0;i<P.length;i++)map[P[i][6]]=i;recentIds().forEach(function(id){if(map[id]!=null)out.push(map[id])});return out}
+function shortName(i){return cleanName(P[i][0],P[i][1]).replace(/\s*\d+\s*(ml|g|mL|ML|개입|매)\b.*$/,'').slice(0,18)}
+
+/* ---- 홈: 성분확인 카드 ---- */
+var AIC='<span class="hv-aic" data-ask="1" role="button" aria-label="AI에게 묻기"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3L20.5 10.5 14.2 12.7 12 19l-2.2-6.3L3.5 10.5l6.3-2.2z"/></svg>AI</span>';
+function renderShot(){
+  var el=$('hvshot');if(!el||!ready)return;
+  var rec=recentIdx(),n=Object.keys(MY).length,h='<img class="hv-ph" src="img/p2.jpg" alt="" style="object-position:50% 45%"><span class="hv-shade"></span>'+AIC;
+  if(!rec.length){
+    h+='<span class="hv-txt"><span class="h">성분확인</span><span class="s">AI가 성분을 분석해 드려요</span></span>';
+  }else{
+    h+='<span class="hv-rec"><span class="rh">최근 확인</span>';
+    rec.slice(0,3).forEach(function(i){
+      var t=P[i][4].length?tiersOf(i):null,c='#B0A8A2',lb='성분 준비중';
+      if(MY[i]==='ok'){c='#3E9B6A';lb='괜찮았어요'}else if(MY[i]==='no'){c='#D9472B';lb='안 맞았어요'}else if(t){if(t.r.length){c='#D9472B';lb='피하기 '+t.r.length}else if(t.y.length){c='#E8A513';lb='확인 '+t.y.length}else{c='#3E9B6A';lb=MY[i]==='ok'?'괜찮음':'겹침 없음'}}
+      h+='<button data-recent="'+i+'" aria-label="'+esc(shortName(i))+' · '+lb+'"><i style="background:'+c+'"></i><b>'+esc(shortName(i))+'</b></button>';
+    });
+    h+='</span>';
+  }
+  el.innerHTML=h;
+  $('homeask').classList.toggle('glow',!rec.length&&!n);
+}
+$('hvshot').addEventListener('click',function(e){
+  var r=e.target.closest('[data-recent]');if(r){e.stopPropagation();openResult(+r.dataset.recent);return}
+  if(e.target.closest('[data-ask]'))return;   // AI 동그라미는 아래 공통 처리
+  openCam();
+});
+$('hvshot').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openCam()}});
+$('homecam').addEventListener('click',openCam);
+document.addEventListener('click',function(e){
+  var a=e.target.closest('[data-ask]');if(!a||!ready)return;
+  e.stopPropagation();openAsk();
+});
+
+/* ---- 메뉴 ---- */
+function pageMenu(){
+  var s=sets(),n=Object.keys(MY).length;
+  var cats=['스킨케어','클렌징','선케어','메이크업','마스크팩','헤어케어','바디케어'];
+  $('page').innerHTML='<h2 class="sec-h">메뉴</h2>'
+    +'<div class="mn-sec">분류로 찾기</div><div class="mn-chips">'+cats.map(function(c){return '<button data-cat="'+c+'">'+c+'</button>'}).join('')+'</div>'
+    +'<div class="mn-sec">내 화장대</div><div class="mn-list">'
+    +'<button data-go="mine">내 기록 <small>'+n+'개 ›</small></button>'
+    +'<button data-go="trig">주의 성분 <small>'+s.trig.length+'개 ›</small></button>'
+    +'<button data-go="safe">나랑 맞는 성분 <small>'+Object.keys(s.ok).length+'개 ›</small></button>'
+    +'<button data-go="twins">페어링 <small>›</small></button></div>'
+    +'<div class="mn-sec">더 보기</div><div class="mn-list">'
+    +'<button data-idea="1">💬 이런 게 있으면 좋겠어요 <small>›</small></button>'
+    +'<div>버전 <small>HiVanity v'+APP_V+'</small></div></div>'
+    +'<p class="mn-note">기록은 이 휴대폰에만 저장돼요. 더 나아지도록 찍은 제품명과 못 찾은 기록, AI에게 물은 내용을 익명으로 모아요. 사진과 개인정보는 저장하지 않아요. 기록할 때 그날 온도·습도·지역(구 단위)을 함께 남겨요. 정확한 위치는 저장하지 않아요.</p>';
+}
+
+/* ---- 시트 열고 닫기 ---- */
+var RS={mode:null,i:null},QA={},ASKQA=[];
+var CAMSVG='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.4-2h7.2L17 8h3v11H4Z"/><circle cx="12" cy="13" r="3.4"/></svg>';
+var SENDSVG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+function openRS(mode,ph){
+  RS.mode=mode;$('rs').dataset.mode=mode;$('rs').hidden=false;
+  $('rsq').value='';$('rsq').placeholder=ph||'';barBtn();
+  document.documentElement.style.overflow='hidden';
+}
+function closeRS(quiet){
+  if($('rs').hidden)return;
+  $('rs').hidden=true;RS.mode=null;document.documentElement.style.overflow='';
+  try{$('rsq').blur()}catch(_){}
+  if(!quiet&&!$('v-home').hidden)counts();
+}
+$('rsdim').addEventListener('click',function(){closeRS()});
+$('rsgrab').addEventListener('click',function(){closeRS()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('rs').hidden&&!document.querySelector('.sheet'))closeRS()});
+function barBtn(){var has=$('rsq').value.trim().length>0;$('rsbtn').innerHTML=has?SENDSVG:CAMSVG;$('rsbtn').setAttribute('aria-label',has?'보내기':'촬영')}
+$('rsq').addEventListener('input',barBtn);
+$('rsq').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();submitBar()}});
+$('rsbtn').addEventListener('click',function(){if($('rsq').value.trim())submitBar();else{closeRS(true);openCam()}});
+function toBottom(){var b=$('rsbody');setTimeout(function(){b.scrollTop=b.scrollHeight},30)}
+
+/* ---- 1) 찍은 뒤: 이 제품이 맞나요? ---- */
+function scanLoading(){
+  openRS('cand','다른 제품도 찍어 보세요');
+  $('rsbody').innerHTML='<div class="rs-h">사진 읽는 중</div><div class="rs-read"><span class="tagai">✦ AI</span><span id="camstat">사진을 준비하고 있어요…</span></div>';
+}
+function candHTML(i,best){
+  var p=P[i],b=p[1]||'';
+  return '<button class="cand'+(best?' best':'')+'" data-i="'+i+'"><span class="th">'+esc((b||p[0]).slice(0,1))+'</span>'
+    +'<span class="tx"><span class="b">'+esc(b)+'</span><span class="n">'+esc(cleanName(p[0],b))+'</span>'
+    +'<span class="m">'+esc(catOf(p[2])||'')+(p[3]?' · '+p[3].toLocaleString()+'원':'')+(p[4].length?'':' · 성분 준비중')+'</span></span>'
+    +'<span class="ok">맞아요</span></button>';
+}
+var NOTFOUND='<div class="rs-box"><b>다른 방법으로 찾아볼까요?</b><br>· 브랜드와 제품명이 크게 보이는 <b>앞면</b>을 찍어 주세요<br>· 아래 바에 <b>브랜드를 두세 글자</b> 적어도 찾을 수 있어요<br>· 아직 없는 제품이면 사신 뒤 집에서 뒷면을 찍어 알려 주세요'
+  +'<div class="rs-btns"><button class="pri" id="retake">다시 찍기</button><button id="retakelib">보관함에서 고르기</button></div>'
+  +'<button class="wrong" data-idea="1" data-prefill="[없는 제품] ">없는 제품 알려 주기</button></div>';
+function camFail(msg){
+  blog('scan_fail',{msg:String(msg).slice(0,120)});
+  if(RS.mode!=='cand')openRS('cand','브랜드나 제품명을 적어 보세요');
+  $('rsbody').innerHTML='<div class="rs-h">못 찾았어요</div><div class="rs-read"><span class="tagai">✦ AI</span><span>'+esc(msg)+'</span></div>'+NOTFOUND;
+}
+function showMatches(f,usage){
+  var hits=matchFields(f);
+  var bn=f['브랜드_한글']||f['브랜드_영문']||'',pn=f['제품명_한글']||f['제품명_영문']||'';
+  SCAN={sid:Date.now().toString(36)+DEV.slice(0,3),ids:hits.slice(0,20).map(function(h){return h.i})};
+  blog('scan',{sid:SCAN.sid,brand:String(bn).slice(0,60),name:String(pn).slice(0,80),code:f['품번']||'',n:hits.length,top:hits.length?pnm(hits[0].i):''});
+  var read=(bn+' '+pn).trim();
+  var head='<div class="rs-read"><span class="tagai">✦ AI</span><span>사진에서 ‘'+esc(read||'제품명')+'’'+josa(read,['을','를'])+' 읽었어요</span></div>'
+    +(matchFields.codeMiss?'<div class="rs-read">품번 '+esc(matchFields.codeMiss)+'은 목록에 없어요. 숫자를 잘못 읽었을 수 있어요</div>':'');
+  if(!hits.length){$('rsbody').innerHTML='<div class="rs-h">아직 준비중이에요</div>'+head+NOTFOUND;return}
+  var top=(hits.length===1)||(hits[0].sc-hits[1].sc>=10&&hits[0].sc>=hits[1].sc*1.2);
+  var SHOW=3,h='<div class="rs-h">이 제품이 맞나요?</div>'+head;
+  for(var k=0;k<Math.min(hits.length,SHOW);k++)h+=candHTML(hits[k].i,k===0&&top);
+  if(hits.length>SHOW){var rest='';for(var k2=SHOW;k2<hits.length;k2++)rest+=candHTML(hits[k2].i);
+    h+='<div id="more" hidden>'+rest+'</div><button class="rs-none" id="morebtn">비슷한 제품 '+(hits.length-SHOW)+'개 더 보기</button>'}
+  h+='<button class="rs-none" id="nomatch">모두 아니에요</button>';
+  $('rsbody').innerHTML=h;
+}
+function josa(w,pair){var c=String(w||'').trim().slice(-1).charCodeAt(0);if(!(c>=0xAC00&&c<=0xD7A3))return pair[1];return((c-0xAC00)%28)?pair[0]:pair[1]}
+
+/* ---- 2) 결과: 제품·전체 성분 → 3단계 → AI 채팅 ---- */
+function openResult(i){
+  if(!P[i])return;
+  RS.i=i;pushRecent(i);
+  openRS('result','이 제품에 대해 물어보세요');
+  renderResult(i);toBottom();
+  if(P[i][4].length&&!QA[i])autoLine(i);
+}
+function renderResult(i){
+  var p=P[i],mk=MY[i]||'',ing=p[4],h='';
+  h+='<div class="prod"><div class="b">'+esc(p[1]||'')+'</div><div class="n">'+esc(cleanName(p[0],p[1]))+'</div>'
+    +'<div class="m">'+esc(catOf(p[2])||'')+(p[3]?' · '+p[3].toLocaleString()+'원':'')+' · '+({0:'올리브영 공식 전성분',1:'다이소 · 검증 전',3:'실물 확인'}[p[5]]||'성분 준비중')+'</div>';
+  if(ing.length){
+    var t=tiersOf(i),tr={},ok={};t.r.forEach(function(x){tr[x]=1});t.g.forEach(function(x){ok[x]=1});
+    var all=ing.map(function(x){return '<span class="chip'+(tr[x]?' bad':ok[x]?' good':sensOf(V[x])?' warn':'')+'">'+esc(V[x])+'</span>'}).join('');
+    h+='<div class="ingr"><b>전체 성분 '+ing.length+'개</b> · '+esc(ing.slice(0,6).map(function(x){return V[x]}).join(', '))+(ing.length>6?' …':'')
+      +' <u data-ingr="1">펼치기</u><div class="chips" id="allingr" hidden>'+all+'</div></div>';
+  }else{
+    h+='<div class="ingr">성분을 아직 모으지 못했어요. 사신 뒤 집에서 <b>뒷면 전성분</b>을 찍어 알려 주시면 채워 넣을게요.</div>';
+  }
+  h+='<div class="rec"><button class="y'+(mk==='ok'?' on':'')+'" data-mark="ok">'+(mk==='ok'?'✓ ':'')+'괜찮았어요</button>'
+    +'<button class="n2'+(mk==='no'?' on':'')+'" data-mark="no">'+(mk==='no'?'✓ ':'')+'안 맞았어요</button></div>'
+    +'<button class="wrong" data-idea="1" data-prefill="[정보가 달라요] '+esc((p[1]+' '+cleanName(p[0],p[1])).slice(0,60))+' — ">정보가 실제와 달라요</button></div>';
+  if(ing.length){
+    var tt=tiersOf(i);
+    var row=function(c,k,lb,sub,n,on){return '<button class="tr '+c+'" data-tier="'+k+'"><span class="dot"></span><span class="lb">'+lb+'<small>'+sub+'</small></span><span class="ct'+(on&&n?' on':'')+'">'+n+'<small>개</small></span><span class="ar">›</span></button>'};
+    var chips=function(arr,cls){return '<div class="chips">'+arr.map(function(x){return '<span class="chip '+cls+'">'+esc(V[x])+'</span>'}).join('')+'</div>'};
+    h+='<div class="tier">'
+      +row('g','g','좋을 수 있어요','괜찮았던 제품에도 있던 성분',tt.g.length)
+      +'<div class="tc" data-tc="g" hidden>'+(tt.g.length?chips(tt.g,'good'):'<span class="e">'+(tt.okN?'괜찮았던 제품과 겹치는 성분이 없어요':'괜찮았던 제품을 기록하면 여기에 모여요')+'</span>')+'</div>'
+      +row('y','y','확인해 보세요','민감한 피부가 자주 확인하는 성분',tt.y.length)
+      +'<div class="tc" data-tc="y" hidden>'+(tt.y.length?'<div class="chips">'+tt.y.map(function(o){return '<span class="chip warn">'+esc(V[o.x])+'<small>'+o.why+'</small></span>'}).join('')+'</div><em>식약처 표시 기준(알레르기 유발 향 성분 25종)과 보존제·향료·알코올·타르색소를 표시했어요. 나쁘다는 뜻이 아니라, 민감할 때 먼저 확인해 보는 성분이에요.</em>':'<span class="e">해당 성분이 없어요</span>')+'</div>'
+      +row('r','r','피하는 게 좋아요','내가 안 맞았던 제품에만 있던 성분',tt.r.length,1)
+      +'<div class="tc" data-tc="r" hidden>'+(tt.r.length?chips(tt.r,'bad')+'<em>'+tt.from.slice(0,2).map(function(k){return '‘'+esc(shortName(k))+'’'}).join(', ')+josa(shortName(tt.from[tt.from.length>1?1:0]||i),['을','를'])+' 안 맞았다고 기록하셨어요 · 원인으로 밝혀진 것은 아니에요</em>':'<span class="e">'+(tt.badN?'안 맞았던 성분과 겹치지 않아요':'안 맞았던 제품을 기록하면 여기에 모여요')+'</span>')+'</div>'
+      +'</div>';
+  }
+  h+='<div class="qa" id="qa">'+qaHTML(QA[i]||[])+'</div>';
+  $('rsbody').innerHTML=h;
+}
+function qaHTML(arr){
+  return arr.map(function(m){
+    if(m.q)return '<div class="q">'+esc(m.q)+'</div>';
+    return '<div class="a'+(m.wait?' wait':m.err?' err':'')+'"><span class="tagai">✦ AI</span><span>'+(m.wait?'생각하는 중…':esc(m.a))+'</span></div>';
+  }).join('');
+}
+function paintQA(){if(RS.mode==='result'&&$('qa'))$('qa').innerHTML=qaHTML(QA[RS.i]||[]);else if(RS.mode==='ask')$('askqa').innerHTML=qaHTML(ASKQA);toBottom()}
+function productPayload(i,q){
+  var p=P[i],t=tiersOf(i);
+  return{name:cleanName(p[0],p[1]),brand:p[1],cat:catOf(p[2]),ings:p[4].map(function(x){return V[x]}),
+    green:t.g.map(function(x){return V[x]}),yellow:t.y.map(function(o){return{n:V[o.x],why:o.why}}),red:t.r.map(function(x){return V[x]}),
+    redFrom:t.from.map(function(k){return shortName(k)}),okN:t.okN,badN:t.badN,q:q||''};
+}
+function aiKey1(i){return 'hv.ai1.'+P[i][6]+'.'+sig()}
+function autoLine(i){
+  var c=null;try{c=sessionStorage.getItem(aiKey1(i))}catch(_){}
+  if(c){QA[i]=[{a:c}];paintQA();return}
+  var m={wait:1};QA[i]=[m];paintQA();
+  aiCall('product',productPayload(i)).then(function(d){
+    delete m.wait;
+    if(d&&d.ok){m.a=d.text;try{sessionStorage.setItem(aiKey1(i),d.text)}catch(_){}}
+    else{m.err=1;m.a=aiErr(d)}
+    paintQA();
+  }).catch(function(){delete m.wait;m.err=1;m.a=aiErr(null);paintQA()});
+}
+function askAI(list,mode,payload){
+  var m={wait:1};list.push(m);paintQA();
+  aiCall(mode,payload).then(function(d){delete m.wait;if(d&&d.ok)m.a=d.text;else{m.err=1;m.a=aiErr(d)}paintQA()})
+    .catch(function(){delete m.wait;m.err=1;m.a=aiErr(null);paintQA()});
+}
+
+/* ---- 3) 무엇이든 묻기 (AI 동그라미 · 홈 바) ---- */
+var CANNED={'이 앱은 어떻게 쓰나요?':'제품을 찍거나 이름을 적으면 성분을 3단계로 보여 드려요. 써 본 뒤 괜찮았는지 기록하면 나에게 맞는 성분을 찾아 드려요.'};
+function openAsk(){
+  openRS('ask','무엇이든 물어보세요');renderAsk();
+  setTimeout(function(){try{$('rsq').focus()}catch(_){}},80);
+}
+function renderAsk(){
+  var n=Object.keys(MY).length,rec=recentIdx(),chips;
+  if(!n&&!rec.length)chips=['이 앱은 어떻게 쓰나요?','민감한 피부가 확인할 성분은?','향료는 어떤 성분이에요?'];
+  else{chips=['내 기록 요약해 줘','내 주의 성분이 뭐야?'];if(rec.length)chips.push('방금 본 '+shortName(rec[0])+josa(shortName(rec[0]),['과','와'])+' 비슷한 제품은?');else chips.push('이 앱은 어떻게 쓰나요?')}
+  $('rsbody').innerHTML='<div class="ask-hd">'+(n?'기록 '+n+'개를 바탕으로 답해 드려요':'처음이시군요 · 이렇게 물어보세요')+'</div>'
+    +'<div class="ask-chips">'+chips.map(function(c){return '<button data-chip="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div>'
+    +'<div class="qa" id="askqa">'+qaHTML(ASKQA)+'</div>';
+  toBottom();
+}
+function isQuestion(t){return /[?？]\s*$/.test(t)||/(요|까|니|냐|야|줘|래|지|나요|가요|돼|되나)\s*$/.test(t)||t.split(/\s+/).length>=3}
+function findProducts(t){var k=t.toLowerCase().replace(/\s+/g,''),hit=[];if(k.length<2)return hit;for(var i=0;i<IDX.length&&hit.length<30;i++){if(IDX[i].indexOf(k)>-1)hit.push(i)}return hit}
+function showFound(t,hit){
+  if(RS.mode!=='cand')openRS('cand','브랜드나 제품명을 적어 보세요');
+  if(!hit.length){window._nq=setTimeout(function(){blog('search_none',{q:t.slice(0,60)})},300);
+    $('rsbody').innerHTML='<div class="rs-h">아직 준비중이에요</div><div class="rs-read"><span class="tagai">✦ AI</span><span>‘'+esc(t)+'’'+josa(t,['과','와'])+' 맞는 제품이 아직 없어요</span></div>'+NOTFOUND.replace('[없는 제품] ','[없는 제품] '+esc(t));return}
+  $('rsbody').innerHTML='<div class="rs-h">찾은 제품 '+hit.length+(hit.length>=30?'+':'')+'개</div>'+hit.map(function(i){return candHTML(i)}).join('');
+}
+function answerAsk(t){
+  if(CANNED[t]){ASKQA.push({q:t});ASKQA.push({a:CANNED[t]});paintQA();return}
+  if(t==='내 주의 성분이 뭐야?'){
+    var s=sets();ASKQA.push({q:t});
+    ASKQA.push({a:s.trig.length?'안 맞았던 제품에만 있던 성분은 '+s.trig.length+'개예요: '+s.trig.slice(0,6).map(function(x){return V[x]}).join(', ')+(s.trig.length>6?' 등':'')+'.':(s.badN?'안 맞았던 제품과 괜찮았던 제품이 성분이 겹쳐서, 아직 따로 남는 성분이 없어요.':'아직 없어요. 안 맞았던 제품을 기록하면 여기에 모여요.')});
+    paintQA();return}
+  if(/^방금 본 .+[와과] 비슷한 제품은\?$/.test(t)){var r=recentIdx();closeRS(true);go('twins',{from:r.length?r[0]:null});return}
+  if(t==='내 기록 요약해 줘'){ASKQA.push({q:t});askAI(ASKQA,'report',aiPayload('report',null));return}
+  ASKQA.push({q:t});
+  var s2=sets(),okP=[],noP=[];for(var k in MY){if(P[k])(MY[k]==='ok'?okP:noP).push(shortName(+k))}
+  askAI(ASKQA,'ask',{q:t,okProducts:okP,noProducts:noP,trig:s2.trig.slice(0,40).map(function(x){return V[x]}),recent:recentIdx().slice(0,5).map(shortName)});
+}
+function submitBar(){
+  var t=$('rsq').value.trim();if(!t)return;$('rsq').value='';barBtn();
+  if(RS.mode==='result'){var i=RS.i;QA[i]=QA[i]||[];QA[i].push({q:t});askAI(QA[i],'pq',productPayload(i,t));return}
+  if(RS.mode==='cand'){showFound(t,findProducts(t));return}
+  /* ask: 제품 이름이면 제품 목록, 질문이면 AI */
+  if(!isQuestion(t)){var hit=findProducts(t);if(hit.length||t.length<=12){showFound(t,hit);return}}
+  answerAsk(t);
+}
+
+/* ---- 시트 안 누르기 ---- */
+$('rsbody').addEventListener('click',function(e){
+  var c=e.target.closest('[data-chip]');if(c){answerAsk(c.dataset.chip);return}
+  var mb=e.target.closest('#morebtn');if(mb){$('more').hidden=false;mb.remove();return}
+  if(e.target.closest('#nomatch')){var nm=e.target.closest('#nomatch');nm.insertAdjacentHTML('afterend',NOTFOUND);nm.remove();return}
+  if(e.target.closest('#retake')){closeRS(true);openCam();return}
+  if(e.target.closest('#retakelib')){closeRS(true);shoot();return}
+  if(e.target.closest('[data-ingr]')){var al=$('allingr');al.hidden=!al.hidden;e.target.closest('[data-ingr]').textContent=al.hidden?'펼치기':'접기';return}
+  var tr=e.target.closest('[data-tier]');if(tr){var tc=$('rsbody').querySelector('[data-tc="'+tr.dataset.tier+'"]');tc.hidden=!tc.hidden;tr.querySelector('.ar').textContent=tc.hidden?'›':'⌄';return}
+  var mk=e.target.closest('[data-mark]');
+  if(mk&&RS.mode==='result'){
+    var i=RS.i,m=mk.dataset.mark;
+    if(MY[i]===m){delete MY[i];delete WHY[i]}else{MY[i]=m;if(m!=='ok')delete WHY[i]}
+    saveMy();blog('mark',{id:pid(i),name:pnm(i),mark:MY[i]||'off',cat:P[i][2]||''});
+    var keep=$('rsbody').scrollTop;renderResult(i);$('rsbody').scrollTop=keep;
+    if(MY[i]==='ok'){try{localStorage.setItem('bdiary.lastok',P[i][6])}catch(_){}askWhy(i)}
+    return;
+  }
+  var b=e.target.closest('[data-i]');
+  if(b){if(SCAN){var r=SCAN.ids.indexOf(+b.dataset.i);if(r>-1)blog('scan_pick',{sid:SCAN.sid,rank:r+1,id:pid(+b.dataset.i),name:pnm(+b.dataset.i)});SCAN=null}
+    openResult(+b.dataset.i)}
+});
+
+
+/* ════════════ v26 · 기록 중심 ════════════
+   1) 기록 지키기: 파일로 저장 · 불러오기 (무료, 서버 없이)
+   2) 날씨 도장: 기록하는 순간의 온도·습도·지역(구)을 함께 남김 — 정확한 위치는 저장하지 않음
+   3) 확신도: 빨간 성분이 안 맞은 기록 몇 개에 들어 있었는지
+   4) 기록 덕분에: 내 기록이 결과를 만든 순간을 보여 줌 */
+
+/* ---- 날씨 ---- */
+var WX=null;   /* {t,h,r,at} */
+try{WX=JSON.parse(localStorage.getItem('bdiary.wx')||'null')}catch(_){}
+function paintWX(){
+  if(!$('wxt'))return;
+  if(WX&&WX.t!=null){
+    $('wxt').innerHTML=Math.round(WX.t)+'<small>°C</small>';
+    $('wxh').innerHTML=Math.round(WX.h)+'<small>%</small>';
+    $('wxloc').textContent=WX.r||'내 위치';
+  }else{$('wxloc').textContent='눌러서 내 지역 보기'}
+}
+function geoSaved(){try{return JSON.parse(localStorage.getItem('bdiary.geo')||'null')}catch(_){return null}}
+function fetchWX(lat,lon,force){
+  if(!force&&WX&&Date.now()-WX.at<30*60*1000){paintWX();return}
+  var la=Math.round(lat*100)/100,lo=Math.round(lon*100)/100;
+  var w=fetch('https://api.open-meteo.com/v1/forecast?latitude='+la+'&longitude='+lo+'&current=temperature_2m,relative_humidity_2m&timezone=Asia%2FSeoul').then(function(r){return r.json()});
+  var g=fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+la+'&longitude='+lo+'&localityLanguage=ko').then(function(r){return r.json()}).catch(function(){return{}});
+  Promise.all([w,g]).then(function(a){
+    var c=a[0]&&a[0].current;if(!c)return;
+    var gg=a[1]||{},r='';
+    try{var adm=(gg.localityInfo&&gg.localityInfo.administrative)||[];
+      var gu=adm.filter(function(x){return /(구|군|시)$/.test(x.name||'')&&x.adminLevel>=5}).sort(function(x,y){return y.adminLevel-x.adminLevel})[0];
+      r=(gu&&gu.name)||gg.city||gg.locality||''}catch(_){}
+    WX={t:c.temperature_2m,h:c.relative_humidity_2m,r:r,at:Date.now()};
+    try{localStorage.setItem('bdiary.wx',JSON.stringify(WX))}catch(_){}
+    paintWX();
+  }).catch(function(){});
+}
+function askGeo(){
+  if(!navigator.geolocation){toast('이 브라우저는 위치를 지원하지 않아요');return}
+  toast('내 지역 날씨를 불러오는 중…');
+  navigator.geolocation.getCurrentPosition(function(pos){
+    /* 정확한 좌표는 저장하지 않고 약 1km 단위로 뭉갠 값만 */
+    var g={lat:Math.round(pos.coords.latitude*100)/100,lon:Math.round(pos.coords.longitude*100)/100};
+    try{localStorage.setItem('bdiary.geo',JSON.stringify(g))}catch(_){}
+    fetchWX(g.lat,g.lon,true);
+  },function(){toast('위치를 허용하지 않으면 날씨 없이 기록돼요',3500)},{maximumAge:30*60*1000,timeout:10000});
+}
+$('wx').addEventListener('click',function(){var g=geoSaved();if(g)fetchWX(g.lat,g.lon,true);else askGeo()});
+(function(){paintWX();var g=geoSaved();if(g)fetchWX(g.lat,g.lon)})();
+
+/* ---- 기록마다 날씨 도장 ---- */
+var CTX={};  /* 품번 → {d,t,h,r} */
+try{CTX=JSON.parse(localStorage.getItem('bdiary.ctx')||'{}')}catch(_){}
+function saveCtx(){try{localStorage.setItem('bdiary.ctx',JSON.stringify(CTX))}catch(_){}}
+function today(){var d=new Date(Date.now()+9*3600*1000);return d.toISOString().slice(0,10)}
+function stampMark(i){
+  var id=P[i][6];
+  if(!MY[i]){delete CTX[id];saveCtx();return null}
+  var c={d:today()};
+  if(WX&&WX.t!=null&&Date.now()-WX.at<3*3600*1000){c.t=Math.round(WX.t*10)/10;c.h=Math.round(WX.h);if(WX.r)c.r=WX.r}
+  CTX[id]=c;saveCtx();return c;
+}
+function stampHTML(i){
+  var c=CTX[P[i][6]];if(!MY[i]||!c)return '';
+  var m=+c.d.slice(5,7),dd=+c.d.slice(8,10),bits=['<i>'+m+'월 '+dd+'일 기록</i>'];
+  if(c.t!=null)bits.push('<i>'+Math.round(c.t)+'°C · 습도 '+c.h+'%</i>');
+  if(c.r)bits.push('<i>'+esc(c.r)+'</i>');
+  return '<div class="stamp">'+bits.join('')+'</div>';
+}
+
+/* ---- 확신도: 빨간 성분이 안 맞은 기록 중 몇 개에 들어 있었나 ---- */
+function redCounts(t){
+  var no=[];for(var k in MY){if(MY[k]==='no'&&P[k])no.push(+k)}
+  var cnt={};t.r.forEach(function(x){cnt[x]=no.filter(function(k){return P[k][4].indexOf(x)>-1}).length});
+  var mx=0;for(var x in cnt)mx=Math.max(mx,cnt[x]);
+  return{cnt:cnt,max:mx,badN:no.length};
+}
+function confTag(n){return n>=3?'<span class="conf">확신 높음</span>':n===2?'<span class="conf m">확신 보통</span>':'<span class="conf l">확신 낮음</span>'}
+
+/* ---- 결과 화면에 덧칠: 날씨 도장 · 기록 덕분에 · 확신도 ---- */
+var _renderResult25=renderResult;
+renderResult=function(i){
+  _renderResult25(i);
+  var body=$('rsbody');
+  /* 1) 기록 버튼 아래 날씨 도장 */
+  var rec=body.querySelector('.rec');if(rec)rec.insertAdjacentHTML('afterend',stampHTML(i));
+  if(!P[i][4].length)return;
+  var t=tiersOf(i);
+  /* 2) 기록 덕분에 */
+  var tier=body.querySelector('.tier'),used=0;
+  if(t.g.length||t.r.length){var srcs={};
+    for(var k in MY){if(!P[k]||+k===i)continue;var ing=P[k][4];
+      if((MY[k]==='ok'&&t.g.some(function(x){return ing.indexOf(x)>-1}))||(MY[k]==='no'&&t.r.some(function(x){return ing.indexOf(x)>-1})))srcs[k]=1}
+    used=Object.keys(srcs).length}
+  if(tier&&used)tier.insertAdjacentHTML('beforebegin','<div class="credit"><span class="tagai">✦</span>내 기록 '+used+'개 덕분에 찾았어요</div>');
+  /* 3) 빨간 칸: 성분마다 횟수 + 확신도 */
+  if(t.r.length){
+    var rc=redCounts(t),tc=body.querySelector('[data-tc="r"]');
+    if(tc){
+      tc.querySelector('.chips').innerHTML=t.r.map(function(x){return '<span class="chip bad">'+esc(V[x])+'<span class="cnt">'+rc.cnt[x]+'/'+rc.badN+'</span></span>'}).join('');
+      var em=tc.querySelector('em');
+      if(em)em.innerHTML=(t.from.length?t.from.slice(0,2).map(function(k){return '‘'+esc(shortName(k))+'’'}).join(', ')+' 등 ':'')+'안 맞았다고 기록한 제품 '+rc.badN+'개 중 최대 '+rc.max+'개에 들어 있었어요'+confTag(rc.max)+'<br>원인으로 밝혀진 것은 아니에요 · 기록이 쌓일수록 정확해져요';
+    }
+  }
+};
+
+/* ---- 기록하는 순간: 날씨 도장 + 익명 로그에 날씨 + 백업 권유 ---- */
+$('rsbody').addEventListener('click',function(e){
+  var mk=e.target.closest('[data-mark]');if(!mk||RS.mode!=='result')return;
+  /* v25 처리기가 먼저 MY를 바꾼 뒤 이 처리기가 돈다(같은 요소, 등록 순서) */
+  var i=RS.i,c=stampMark(i);
+  if(MY[i]&&c&&c.t!=null)blog('mark_ctx',{id:pid(i),mark:MY[i],t:c.t,h:c.h,r:c.r||'',d:c.d});
+  var keep=$('rsbody').scrollTop;renderResult(i);$('rsbody').scrollTop=keep;
+  backupNudge();
+});
+/* 결과 시트가 아닌 곳(예전 상세)에서 찍힌 기록도 도장 */
+var _saveMy25=saveMy;
+saveMy=function(){_saveMy25();for(var k in MY){if(P[k]&&!CTX[P[k][6]]){CTX[P[k][6]]={d:today()}}}for(var id in CTX){var has=false;for(var k2 in MY){if(P[k2]&&P[k2][6]===id){has=true;break}}if(!has)delete CTX[id]}saveCtx()};
+
+/* ---- 기록 지키기: 파일로 저장 · 불러오기 ---- */
+function lastBackup(){try{return +(localStorage.getItem('bdiary.bk')||0)}catch(_){return 0}}
+function recordFile(){
+  var o={app:'HiVanity',v:APP_V,at:new Date().toISOString(),
+    my:JSON.parse(localStorage.getItem('bdiary.my2')||'{}'),why:JSON.parse(localStorage.getItem('bdiary.why')||'{}'),
+    ctx:CTX,recent:recentIds(),lastok:localStorage.getItem('bdiary.lastok')||''};
+  return JSON.stringify(o);
+}
+function exportRecords(){
+  var n=Object.keys(MY).length;if(!n){toast('아직 저장할 기록이 없어요');return}
+  var name='안녕화장대_내기록_'+today()+'.json',txt=recordFile();
+  var done=function(){try{localStorage.setItem('bdiary.bk',String(Date.now()))}catch(_){}blog('backup',{n:n});toast('기록 '+n+'개를 파일로 저장했어요',3000);if($('page').querySelector('[data-bk]'))pageMenu()};
+  try{
+    var f=new File([txt],name,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){
+      navigator.share({files:[f],title:'안녕화장대 내 기록'}).then(done).catch(function(err){if(err&&err.name!=='AbortError')dl()});return}
+  }catch(_){}
+  dl();
+  function dl(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);done()}
+}
+function importRecords(file){
+  var rd=new FileReader();
+  rd.onload=function(){
+    try{
+      var o=JSON.parse(rd.result);if(o.app!=='HiVanity'||!o.my)throw 0;
+      var map={};for(var i=0;i<P.length;i++)map[P[i][6]]=i;
+      var add=0,same=0;
+      for(var id in o.my){var ix=map[id];if(ix==null)continue;if(MY[ix]===o.my[id])same++;else{MY[ix]=o.my[id];add++}
+        if(o.why&&o.why[id])WHY[ix]=o.why[id];if(o.ctx&&o.ctx[id])CTX[id]=o.ctx[id]}
+      saveCtx();_saveMy25();
+      if(o.recent&&o.recent.length){var cur=recentIds();try{localStorage.setItem('bdiary.recent',JSON.stringify(cur.concat(o.recent.filter(function(x){return cur.indexOf(x)<0})).slice(0,10)))}catch(_){}}
+      blog('restore',{n:add});
+      toast(add?'기록 '+add+'개를 불러왔어요'+(same?' (같은 기록 '+same+'개는 그대로)':''):'새로 불러올 기록이 없어요 · 이미 다 있어요',3500);
+      counts();if(!$('v-home').hidden)renderShot();else if($('page').querySelector('[data-bk]'))pageMenu();
+    }catch(_){toast('안녕화장대 기록 파일이 아니에요',3500)}
+  };
+  rd.readAsText(file);
+}
+var _bkin=document.createElement('input');_bkin.type='file';_bkin.accept='application/json,.json';_bkin.hidden=true;document.body.appendChild(_bkin);
+_bkin.addEventListener('change',function(){if(_bkin.files[0])importRecords(_bkin.files[0]);_bkin.value=''});
+document.addEventListener('click',function(e){
+  if(e.target.closest('[data-bk="save"]')){exportRecords();return}
+  if(e.target.closest('[data-bk="load"]')){_bkin.click();return}
+});
+/* 기록이 3·10·20…개가 될 때, 저장한 지 7일이 지났으면 한 번 권유 */
+function backupNudge(){
+  var n=Object.keys(MY).length;
+  if(!(n===3||n===10||(n>10&&n%10===0)))return;
+  if(Date.now()-lastBackup()<7*864e5)return;
+  setTimeout(function(){toast('기록이 '+n+'개 쌓였어요 · 메뉴 ≡ 에서 파일로 지켜 두세요',4500)},900);
+}
+
+/* ---- 메뉴에 '내 기록 지키기' ---- */
+var _pageMenu25=pageMenu;
+pageMenu=function(){
+  _pageMenu25();
+  var n=Object.keys(MY).length,lb=lastBackup(),ago=lb?Math.floor((Date.now()-lb)/864e5):-1;
+  var when=lb?(ago===0?'오늘 저장했어요':ago+'일 전에 저장했어요'):'아직 한 번도 저장하지 않았어요';
+  var warn=n&&(!lb||ago>=14);
+  var html='<div class="mn-sec">내 기록 지키기</div><div class="bk">'
+    +'<p>기록은 <b>이 휴대폰에만</b> 있어요. 휴대폰을 바꾸거나 잃어버리면 사라지니, 가끔 <b>파일로 저장</b>해 두세요. 카톡 나에게 보내기나 아이클라우드에 두면 돼요.</p>'
+    +'<div class="rs-btns"><button class="pri" data-bk="save">파일로 저장</button><button data-bk="load">파일 불러오기</button></div>'
+    +'<small'+(warn?' class="bk-warn"':'')+'>기록 '+n+'개 · '+when+'</small></div>';
+  var secs=$('page').querySelectorAll('.mn-sec');
+  secs[1].insertAdjacentHTML('beforebegin',html);
+};
+
 </script>
 
 </body>
