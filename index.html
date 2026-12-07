@@ -269,6 +269,21 @@ body.is-home .wrap{padding-block:10px 22px}
 .hv-chip{height:52px;flex-shrink:0;border-radius:26px;background:#fff;color:#68615D;padding:0 20px;font-size:15px;font-weight:500}
 .hv-chip.on{background:#68615D;color:#fff;display:flex;align-items:center;gap:10px;padding:0 6px 0 22px}
 .hv-chip.on .p{width:40px;height:40px;border-radius:20px;background:#E8561E;display:flex;align-items:center;justify-content:center}
+
+/* ── v24: AI 도우미 ── */
+.ai{margin:0 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px 16px;box-shadow:var(--shadow)}
+.ai-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ai-h b{font-size:14px;font-weight:800;letter-spacing:-.01em}
+.ai-h b i{font-style:normal;display:inline-block;background:var(--ink);color:#fff;font-size:10px;font-weight:800;border-radius:6px;padding:2px 6px;margin-right:6px;vertical-align:1px}
+.ai-btn{flex:none;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700;background:var(--accent);color:#fff}
+.ai-btn[disabled]{opacity:.5}
+.ai-sub{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+.ai-out{margin-top:10px;font-size:13.5px;line-height:1.7;color:var(--ink);white-space:pre-wrap;word-break:keep-all}
+.ai-out.err{color:var(--warn)}
+.ai-foot{font-size:11px;color:var(--muted);margin-top:8px}
+.idea-btn{display:block;margin:18px auto 0;border-radius:999px;padding:11px 18px;font-size:13px;font-weight:700;background:var(--surface);border:1px solid var(--line);color:var(--ink);box-shadow:var(--shadow)}
+.idea-ta{width:100%;min-height:120px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);padding:12px 14px;font:inherit;font-size:15px;color:var(--ink);resize:vertical;outline:0}
+.idea-ta:focus{border-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -333,7 +348,8 @@ body.is-home .wrap{padding-block:10px 22px}
       <button class="hv-chip" data-cat="바디케어">바디케어</button>
     </nav>
     <span id="n-safe" hidden>0</span>
-    <p id="ver" style="text-align:center;color:var(--muted);font-size:10.5px;margin:20px 0 0">HiVanity v23</p>
+    <button class="idea-btn" data-idea="1">💬 이런 게 있으면 좋겠어요</button>
+    <p id="ver" style="text-align:center;color:var(--muted);font-size:10.5px;margin:20px 0 0">HiVanity v24</p>
     <p style="text-align:center;color:var(--muted);font-size:10.5px;margin:4px 16px 0;line-height:1.5">더 나아지도록 찍은 제품명과 못 찾은 기록을 익명으로 모아요 · 사진과 개인정보는 저장하지 않아요 · 날씨 숫자는 예시입니다</p>
   </div>
 
@@ -498,7 +514,7 @@ function load(){
     });
 }
 load();
-var APP_V=23;
+var APP_V=24;
 try{$('ver').textContent='HiVanity v'+APP_V+' · '+(navigator.standalone?'홈 화면 모드':'브라우저 모드')}catch(e){}
 /* ---- 자동 업데이트: 열 때마다 서버의 최신 버전 번호를 확인하고, 더 새 것이 있으면 스스로 바꾼다 ---- */
 function checkUpdate(){
@@ -864,6 +880,7 @@ function detail(i){
   }).join('');
 
   $('detail').innerHTML=vb
+    +(ing.length?aiBox('product',i):'')
     +'<div class="card"><div class="sub">'+esc(p[1])+'</div><div class="ttl">'+esc(p[0])+'</div>'
     +'<div class="meta">'+esc(p[2]||'')+(p[3]?' · '+p[3].toLocaleString()+'원':'')+'</div>'
     +'<div class="acts"><button class="act y'+(mk==='ok'?' on':'')+'" data-mark="ok" data-i="'+i+'">괜찮았어요</button>'
@@ -980,8 +997,10 @@ function pageMine(){
     if(MY[k]==='ok')ok+=row;else no+=row;
   });
   $('page').innerHTML='<h2 class="sec-h">내 기록</h2>'
+    +(ks.length>=2?aiBox('report',null):'<p class="ai-sub" style="margin:0 4px 12px">기록이 2개 이상 쌓이면 AI가 기록 포인트를 정리해 드려요.</p>')
     +'<div class="h-sm">괜찮았던 제품</div><div class="list">'+(ok||'<p class="empty">없음</p>')+'</div>'
-    +'<div class="h-sm">안 맞았던 제품</div><div class="list">'+(no||'<p class="empty">없음</p>')+'</div>';
+    +'<div class="h-sm">안 맞았던 제품</div><div class="list">'+(no||'<p class="empty">없음</p>')+'</div>'
+    +'<button class="idea-btn" data-idea="1">💬 이런 게 있으면 좋겠어요</button>';
 }
 function pageSafe(){
   var s=sets(),k=Object.keys(s.ok);
@@ -1033,6 +1052,81 @@ function itemHTML(i,o){
 function srcTag(s){return s===0?'<span class="tag oy">공식</span>':s===3?'<span class="tag oy">실물확인</span>':s===1?'<span class="tag ds">검증전</span>':'<span class="tag na">성분없음</span>'}
 function srcNote(s){return s===0?'올리브영 상품정보고시에 공개된 전성분입니다.':s===3?'용기 뒷면 전성분을 한글·영문 표기로 맞춰 보고 확인한 성분입니다.':s===1?'다이소몰 상세이미지에서 읽어 모은 성분이라 아직 검증 전입니다. 글자를 잘못 읽은 것으로 보이는 성분은 걸러냈지만, 빠지거나 틀린 것이 남아 있을 수 있습니다.':'이 제품은 성분을 아직 모으지 못했습니다.'}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* ════ v24: AI 도우미 (개인 수퍼베이스 함수 ask-ai → Claude) ════
+   보내는 것: 제품 이름·전성분·내 기록의 제품 이름과 판정뿐. 사진·연락처·위치는 보내지 않는다.
+   하루 10번(휴대폰 1대 기준). 같은 날 같은 제품은 한 번 받은 해설을 다시 보여 줘 횟수를 아낀다. */
+var AI_URL=FN_URL.replace('read-label','bright-endpoint');   /* 수퍼베이스에 ask-ai 이름으로 보이지만 주소(slug)는 bright-endpoint */
+function aiKey(mode,i){var d=new Date();return 'hv.ai.'+d.getFullYear()+(d.getMonth()+1)+d.getDate()+'.'+mode+'.'+(i!=null&&P[i]?P[i][6]:sig())}
+function sig(){var a=[];for(var k in MY)a.push(P[k]?P[k][6]+MY[k]:'');return a.sort().join(',').length+'-'+Object.keys(MY).length}
+function aiBox(mode,i){
+  var t=mode==='product'?['AI 해설','이 제품 성분을 내 기록과 비교해 쉬운 말로 풀어 드려요']:['내 기록 포인트','지금까지 기록에서 보이는 점을 한 장으로 정리해 드려요'];
+  var c=null;try{c=sessionStorage.getItem(aiKey(mode,i))}catch(_){}
+  return '<div class="ai"><div class="ai-h"><b><i>AI</i>'+t[0]+'</b>'
+    +(c?'':'<button class="ai-btn" data-ai="'+mode+'"'+(i!=null?' data-i="'+i+'"':'')+'>받아 보기</button>')+'</div>'
+    +'<div class="ai-sub">'+t[1]+' · 베타 기간 하루 10번</div>'
+    +'<div class="ai-out"'+(c?'':' hidden')+'>'+(c?esc(c):'')+'</div>'
+    +'<div class="ai-foot">기록을 바탕으로 한 참고 설명이며 의학적 판단이 아닙니다.</div></div>';
+}
+function aiPayload(mode,i){
+  var s=sets(),okP=[],noP=[];
+  for(var k in MY){if(!P[k])continue;var r={name:(P[k][1]+' '+cleanName(P[k][0],P[k][1])).slice(0,70),cat:P[k][2]||'',why:MY[k]==='ok'?({skin:'피부 편함',feel:'사용감 좋음',both:'둘 다'}[WHY[k]]||''):''};
+    (MY[k]==='ok'?okP:noP).push(r)}
+  if(mode==='product'){
+    var p=P[i],tr={};s.trig.forEach(function(t){tr[t]=1});
+    var hits=[],safeN=0;p[4].forEach(function(x){if(tr[x])hits.push(V[x]);if(s.ok[x])safeN++});
+    return{name:cleanName(p[0],p[1]),brand:p[1],cat:p[2],ings:p[4].map(function(x){return V[x]}),hits:hits,safeN:safeN,
+      okN:s.okN,badN:s.badN,okProducts:okP.map(function(r){return r.name}),noProducts:noP.map(function(r){return r.name})};
+  }
+  var den=[];try{den=commonDen(null).list.map(function(d){return V[d.i]})}catch(_){}
+  return{ok:okP,no:noP,trig:s.trig.map(function(x){return V[x]}),den:den};
+}
+function aiCall(mode,payload){
+  return fetch(AI_URL,{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify({mode:mode,app:'hivanity',dev:DEV,payload:payload})})
+    .then(function(r){return r.json().catch(function(){return{ok:false,error:'응답을 읽지 못했어요 ('+r.status+')'}})});
+}
+function aiErr(d){
+  if(d&&d.limit==='dev')return '오늘 AI 사용 횟수(10번)를 다 썼어요. 내일 다시 열려요.';
+  if(d&&d.limit==='total')return '오늘 베타 테스트용 AI 사용량이 다 찼어요. 내일 다시 열려요.';
+  return '지금은 AI가 답하지 못했어요. 잠시 뒤 다시 눌러 주세요.'+(d&&d.error?'\n('+String(d.error).slice(0,80)+')':'');
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-ai]');if(!b||b.disabled)return;
+  /* 화면마다 AI 상자가 따로 있으므로 누른 버튼이 속한 상자 안에서만 찾는다 */
+  var box=b.closest('.ai'),mode=b.dataset.ai,i=b.dataset.i!=null?+b.dataset.i:null,out=box.querySelector('.ai-out'),t0=Date.now();
+  b.disabled=true;out.hidden=false;out.className='ai-out';
+  var tick=setInterval(function(){out.textContent='AI가 정리하는 중이에요… '+Math.round((Date.now()-t0)/1000)+'초'},300);
+  aiCall(mode,aiPayload(mode,i)).then(function(d){
+    clearInterval(tick);
+    if(!d||!d.ok){out.className='ai-out err';out.textContent=aiErr(d);b.disabled=false;blog('error',{m:'ai_'+mode+':'+String(d&&(d.limit||d.error)||'').slice(0,80)});return}
+    out.textContent=d.text||'';b.remove();
+    try{sessionStorage.setItem(aiKey(mode,i),d.text||'')}catch(_){}
+    var f=box.querySelector('.ai-sub');if(f&&d.left!=null)f.textContent='오늘 남은 횟수 '+d.left+'번';
+  }).catch(function(){clearInterval(tick);out.className='ai-out err';out.textContent=aiErr(null);b.disabled=false});
+});
+/* ---- 이런 게 있으면 좋겠어요: 적어 보내면 AI가 한 줄로 정리해 모아 둔다 ---- */
+document.addEventListener('click',function(e){
+  if(!e.target.closest('[data-idea]'))return;
+  closeSheet();
+  document.body.insertAdjacentHTML('beforeend','<div class="dim"></div><div class="sheet" role="dialog" aria-label="의견 보내기"><h3>이런 게 있으면 좋겠어요</h3>'
+    +'<p>불편했던 점, 있었으면 하는 기능, 성분이 이상한 제품 무엇이든 편하게 적어 주세요. AI가 정리해서 만드는 사람에게 전달해요.<br>이름·연락처 같은 개인정보는 적지 말아 주세요.</p>'
+    +'<textarea class="idea-ta" id="ideata" maxlength="500" placeholder="예) 같은 브랜드 제품끼리 모아 보고 싶어요"></textarea>'
+    +'<div id="ideanext"></div><button class="go" id="ideasend" style="margin-top:12px">보내기</button><button class="later" data-close="1">닫기</button></div>');
+  var sh=document.querySelector('.sheet');
+  document.querySelector('.dim').addEventListener('click',closeSheet);
+  sh.addEventListener('click',function(ev){
+    if(ev.target.closest('[data-close]')){closeSheet();return}
+    var sb=ev.target.closest('#ideasend');if(!sb||sb.disabled)return;
+    var tx=$('ideata').value.trim();if(tx.length<2){$('ideata').focus();return}
+    sb.disabled=true;sb.textContent='정리해서 보내는 중…';
+    aiCall('idea',{text:tx}).then(function(d){
+      if(!d||!d.ok){$('ideanext').innerHTML='<div class="done wait">'+esc(aiErr(d))+'</div>';sb.disabled=false;sb.textContent='다시 보내기';return}
+      $('ideanext').innerHTML='<div class="done">✓ '+esc(d.text||'잘 전달했어요')+(d.title?'<br><span style="font-weight:500;color:var(--muted)">정리: ['+esc(d.category||'')+'] '+esc(d.title)+'</span>':'')+'</div>';
+      $('ideata').value='';sb.remove();sh.querySelector('.later').textContent='닫기';
+    }).catch(function(){$('ideanext').innerHTML='<div class="done wait">'+esc(aiErr(null))+'</div>';sb.disabled=false;sb.textContent='다시 보내기'});
+  });
+  setTimeout(function(){$('ideata').focus()},100);
+});
 </script>
 
 </body>
